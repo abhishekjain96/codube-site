@@ -32,10 +32,15 @@ export interface GeneratedSeoPage {
   service: SeoService;
   location: SeoLocation;
   h1: string;
+  primaryKeyword: string;
+  secondaryKeywords: string[];
   subheadline: string;
   localTrustNote: string;
   targetKeywords: string[];
   faqs: { question: string; answer: string }[];
+  showWhatsAppSimulator: boolean;
+  featureImage: string;
+  featureImageAlt: string;
 }
 
 export const SEO_SERVICES: SeoService[] = [
@@ -1622,6 +1627,14 @@ export const SERVICE_ALIASES: Record<string, string> = {
   "custom-software": "custom-software-development-company",
   "saas-development": "saas-product-development-company",
   "ai-development": "ai-workflow-automation-services",
+  // Additional SEO aliases to handle GSC variations
+  "mobile-app-development": "mobile-app-development-company",
+  "custom-software-development": "custom-software-development-company",
+  "ai-workflow-automation": "ai-workflow-automation-services",
+  "website-development": "website-development-company",
+  "ai-chatbot-development": "ai-chatbot-development-company",
+  "whatsapp-ai-agent": "whatsapp-ai-agent-development",
+  "saas-product-development": "saas-product-development-company",
 };
 
 export const GLOBAL_DEFAULT_LOCATION: SeoLocation = {
@@ -1635,6 +1648,456 @@ export const GLOBAL_DEFAULT_LOCATION: SeoLocation = {
   businessContext: "World-class engineering serving clients across the US, UK, UAE, Australia, and India.",
   phoneCode: "+91",
 };
+
+interface KeywordClusterResult {
+  primaryKeyword: string;
+  title: string;
+  h1: string;
+  metaDescription: string;
+  secondaryKeywords: string[];
+  targetKeywords: string[];
+  subheadline: string;
+  localTrustNote: string;
+  faqs: { question: string; answer: string }[];
+  showWhatsAppSimulator: boolean;
+  featureImage: string;
+  featureImageAlt: string;
+}
+
+function getKeywordCluster(
+  service: SeoService,
+  location: SeoLocation,
+  displayPrice: string
+): KeywordClusterResult {
+  const city = location.city;
+  const hub = location.localHubName;
+
+  // 1. AI Workflow Automation & WhatsApp AI Agents & Chatbots
+  if (
+    service.id === "ai-workflow-automation-services" ||
+    service.id === "whatsapp-ai-agent-development" ||
+    service.id === "ai-chatbot-development-company"
+  ) {
+    let primaryKeyword = `AI Workflow Automation & WhatsApp AI Agents in ${city}`;
+    if (service.id === "whatsapp-ai-agent-development") {
+      primaryKeyword = `24/7 WhatsApp AI Receptionist & Booking Bot in ${city}`;
+    } else if (service.id === "ai-chatbot-development-company") {
+      primaryKeyword = `Custom RAG AI Chatbot & Knowledge Copilot in ${city}`;
+    }
+
+    const secondaryKeywords = [
+      `24/7 WhatsApp AI receptionist for clinics & businesses in ${city}`,
+      `Automated CRM & Google Sheets sync`,
+      `Custom RAG AI chatbot development in ${city}`,
+      `Sub-420ms query resolution & zero data retention`,
+    ];
+
+    const title = `${primaryKeyword} | Codube`;
+    const h1 = primaryKeyword;
+    const metaDescription = `Looking for ${primaryKeyword}? Codube engineers 24/7 WhatsApp AI receptionists, automated CRM sync, and custom RAG chatbots. Turnkey in 7 days with 100% IP ownership. Starting at ${displayPrice}.`;
+    const subheadline = `Automate customer inquiries, appointment bookings, and sales pipelines in ${city} with intelligent WhatsApp AI agents and automated CRM workflows that work 24/7.`;
+    const localTrustNote = `Helping businesses, clinics, and growth teams across ${city} (${hub}) replace manual follow-ups with instant 2-second AI automated booking.`;
+
+    const targetKeywords = [
+      primaryKeyword.toLowerCase(),
+      `ai workflow automation in ${city.toLowerCase()}`,
+      `whatsapp ai receptionist ${city.toLowerCase()}`,
+      `custom rag chatbot ${city.toLowerCase()}`,
+      `automated crm sync ${city.toLowerCase()}`,
+      `best ai automation company in ${city.toLowerCase()}`,
+      `hire ai engineer ${city.toLowerCase()}`,
+      `sub-420ms ai copilot`,
+    ];
+
+    const faqs = [
+      {
+        question: `Why choose Codube for ${primaryKeyword}?`,
+        answer: `Codube is led directly by Abhishek Jain, a 1st Rank National Hackathon winner. Unlike typical agencies in ${city} that sell fragile third-party wrappers with heavy monthly subscriptions, we engineer production-grade AI agents with direct Meta WhatsApp Cloud API integration, sub-420ms latency, and 100% GitHub source code ownership delivered in 7 days.`,
+      },
+      {
+        question: `How does the 24/7 WhatsApp AI receptionist work for clinics & businesses in ${city}?`,
+        answer: `The AI receptionist operates 24/7 directly on your official WhatsApp Business number. It instantly greets inbound leads within 2 seconds, answers complex FAQs regarding pricing, doctors, or services, checks real-time slot availability, and locks bookings directly into your calendar without human intervention.`,
+      },
+      {
+        question: `Can you integrate Automated CRM & Google Sheets sync?`,
+        answer: `Yes! Every interaction automatically syncs customer details, chat logs, lead status tags, and appointment timestamps to Google Sheets, Zoho, HubSpot, Salesforce, or your custom database in real time.`,
+      },
+      {
+        question: `What is Custom RAG AI chatbot development and how secure is our data?`,
+        answer: `We build private Retrieval-Augmented Generation (RAG) chatbots trained on your proprietary PDFs, clinical guidelines, catalog files, and SOPs. We enforce zero data retention policies and enterprise data encryption, ensuring your business data is never used to train public LLMs.`,
+      },
+      {
+        question: `How fast is deployment and do we own 100% of the source code?`,
+        answer: `Your custom AI workflow and WhatsApp agent are fully tested and deployed in just 3 to 7 days. You receive full GitHub repository ownership, API credentials, and staff training with zero monthly software licensing fees.`,
+      },
+    ];
+
+    return {
+      primaryKeyword,
+      title,
+      h1,
+      metaDescription,
+      secondaryKeywords,
+      targetKeywords,
+      subheadline,
+      localTrustNote,
+      faqs,
+      showWhatsAppSimulator: true,
+      featureImage: "/images/services/ai-development.jpg",
+      featureImageAlt: `Autonomous AI Agents & Enterprise RAG Knowledge Pipeline in ${city}`,
+    };
+  }
+
+  // 2. Custom Software Development & Enterprise ERP / SaaS
+  if (
+    service.id === "custom-software-development-company" ||
+    service.id === "saas-product-development-company" ||
+    service.id === "b2b-portal-and-web-application"
+  ) {
+    let primaryKeyword = `Custom Clinic & Business Software Development in ${city}`;
+    if (service.id === "saas-product-development-company") {
+      primaryKeyword = `High-Growth SaaS Product & MVP Development in ${city}`;
+    } else if (service.id === "b2b-portal-and-web-application") {
+      primaryKeyword = `Enterprise B2B Web Portal & Custom Software in ${city}`;
+    }
+
+    const secondaryKeywords = [
+      `Diagnostic lab & MRI booking software in ${city}`,
+      `Custom ERP & CRM development in ${city}`,
+      `100% source code ownership software`,
+      `High-concurrency PostgreSQL & enterprise security`,
+    ];
+
+    const title = `${primaryKeyword} | Codube`;
+    const h1 = primaryKeyword;
+    const metaDescription = `Looking for ${primaryKeyword}? Codube engineers high-concurrency custom ERPs, diagnostic lab portals, and business software with 100% source code ownership. Starting at ${displayPrice}.`;
+    const subheadline = `We engineer high-performance, high-concurrency custom software, clinic management suites, and automated ERP engines for businesses across ${city} (${hub}). Delivered turnkey in 7 days.`;
+    const localTrustNote = `Engineered with high-concurrency PostgreSQL, enterprise security, and 100% source code ownership for businesses in ${city}.`;
+
+    const targetKeywords = [
+      primaryKeyword.toLowerCase(),
+      `custom software development company in ${city.toLowerCase()}`,
+      `diagnostic lab software ${city.toLowerCase()}`,
+      `custom erp crm development ${city.toLowerCase()}`,
+      `high-concurrency postgresql ${city.toLowerCase()}`,
+      `best software agency in ${city.toLowerCase()}`,
+      `100% source code software`,
+      `mri booking software ${city.toLowerCase()}`,
+    ];
+
+    const faqs = [
+      {
+        question: `Why choose Codube for ${primaryKeyword}?`,
+        answer: `Led by Abhishek Jain (1st Rank National Hackathon winner), Codube specializes in high-velocity custom software engineering. Unlike traditional IT firms in ${city} that bill tens of thousands in ongoing consulting hours, we deliver complete, production-ready systems in 7 days with guaranteed 100% GitHub source code ownership.`,
+      },
+      {
+        question: `Can you build Diagnostic lab & MRI booking software in ${city}?`,
+        answer: `Yes! We have proven engineering experience in clinical and diagnostic software (including architectures powering platforms with 50,000+ enrolled medical professionals on ScanTaker). We build live queue trackers, multi-modality MRI/CT slot schedulers, and automated WhatsApp report delivery portals.`,
+      },
+      {
+        question: `What capabilities are included in Custom ERP & CRM development?`,
+        answer: `Our custom ERP and CRM platforms include real-time inventory management, automated billing and GST/tax reconciliation, multi-tier staff role permissions, customer communication histories, and sub-second analytics dashboards.`,
+      },
+      {
+        question: `Do you really transfer 100% source code ownership?`,
+        answer: `Yes, completely. On project delivery, we transfer 100% full GitHub repository ownership, database schemas, and cloud deployment pipelines directly to you. You are never locked into monthly agency fees or vendor contracts.`,
+      },
+      {
+        question: `How do you ensure data security and high concurrency with PostgreSQL?`,
+        answer: `We architect systems with connection pooling, partitioned PostgreSQL databases, automated edge caching, and end-to-end encryption. Our systems easily support high concurrent user loads with sub-100ms response times.`,
+      },
+    ];
+
+    return {
+      primaryKeyword,
+      title,
+      h1,
+      metaDescription,
+      secondaryKeywords,
+      targetKeywords,
+      subheadline,
+      localTrustNote,
+      faqs,
+      showWhatsAppSimulator: false,
+      featureImage: "/images/services/custom-software.jpg",
+      featureImageAlt: `Enterprise ERP & CRM Operations Engine in ${city}`,
+    };
+  }
+
+  // 3. Website Development & Next.js Platforms
+  if (
+    service.id === "website-development-company" ||
+    service.id === "nextjs-development-company" ||
+    service.id === "landing-page-development-agency" ||
+    service.id === "shopify-to-nextjs-migration"
+  ) {
+    let primaryKeyword = `High-Converting Next.js Website & AI Bot in ${city}`;
+    if (service.id === "nextjs-development-company") {
+      primaryKeyword = `Next.js 14 Web Development & Sub-Second Speed in ${city}`;
+    } else if (service.id === "landing-page-development-agency") {
+      primaryKeyword = `High-Converting Landing Page & WhatsApp Bot in ${city}`;
+    }
+
+    const secondaryKeywords = [
+      `7-day website launch agency in ${city}`,
+      `Sub-second Next.js web development in ${city}`,
+      `Lead capture website for clinics & real estate in ${city}`,
+      `99+ Core Web Vitals speed & edge caching`,
+    ];
+
+    const title = `${primaryKeyword} | Codube`;
+    const h1 = primaryKeyword;
+    const metaDescription = `Looking for ${primaryKeyword}? Codube designs sub-second Next.js websites with integrated 24/7 WhatsApp lead capture bots. Turnkey launch in 7 days with 100% code ownership. Starting at ${displayPrice}.`;
+    const subheadline = `Stop losing high-value clients to slow websites. We engineer ultra-fast Next.js 14 web platforms with built-in 24/7 WhatsApp AI receptionist bots for businesses in ${city} (${hub}).`;
+    const localTrustNote = `99+ Google PageSpeed guaranteed, delivered turnkey in 7 days with 100% full GitHub repository ownership for ${city} brands.`;
+
+    const targetKeywords = [
+      primaryKeyword.toLowerCase(),
+      `website development company in ${city.toLowerCase()}`,
+      `next.js web development ${city.toLowerCase()}`,
+      `7-day website launch agency ${city.toLowerCase()}`,
+      `lead capture website clinics real estate ${city.toLowerCase()}`,
+      `best web design company in ${city.toLowerCase()}`,
+      `sub-second website speed`,
+      `hire nextjs developer ${city.toLowerCase()}`,
+    ];
+
+    const faqs = [
+      {
+        question: `Why choose Codube for ${primaryKeyword}?`,
+        answer: `Most web design agencies in ${city} build slow, bloated WordPress templates that take 60 days to launch and score poorly on Google Core Web Vitals. Codube builds custom Next.js 14 platforms that load in under 1 second, score 99+ on PageSpeed, and come with a 24/7 WhatsApp lead bot—delivered in 7 days with 100% full code ownership.`,
+      },
+      {
+        question: `How does a 7-day website launch agency operate without compromising quality?`,
+        answer: `We use a battle-tested modular component architecture and server components. Abhishek Jain directly oversees architecture and development, eliminating the layers of slow agency bureaucracy to deliver production-grade quality in 7 days.`,
+      },
+      {
+        question: `What makes your sub-second Next.js web development superior?`,
+        answer: `By leveraging Next.js 14 Server-Side Rendering, edge caching, optimized modern image formats, and minimal JavaScript overhead, your site achieves sub-second load times that drastically reduce bounce rates and improve Google SEO rankings.`,
+      },
+      {
+        question: `How does the lead capture website work for clinics and real estate in ${city}?`,
+        answer: `Instead of passive contact forms that visitors ignore, our platforms feature interactive booking simulators, dynamic slot pickers, and instant WhatsApp trigger buttons that capture high-intent leads and verify phone numbers in real time.`,
+      },
+      {
+        question: `Do we own 100% of the code and design?`,
+        answer: `Yes! Unlike agencies that charge monthly 'hosting and licensing' retainers, Codube transfers full GitHub repository ownership to you. You have full freedom to host anywhere with zero recurring fees to us.`,
+      },
+    ];
+
+    return {
+      primaryKeyword,
+      title,
+      h1,
+      metaDescription,
+      secondaryKeywords,
+      targetKeywords,
+      subheadline,
+      localTrustNote,
+      faqs,
+      showWhatsAppSimulator: true,
+      featureImage: "/images/hero-laptop.png",
+      featureImageAlt: `High-Converting Next.js 14 Website Platform in ${city}`,
+    };
+  }
+
+  // 4. Mobile App Development
+  if (service.id === "mobile-app-development-company") {
+    const primaryKeyword = `Custom Healthcare & SaaS App Development in ${city}`;
+
+    const secondaryKeywords = [
+      `Patient booking mobile app in ${city}`,
+      `Multi-branch clinic management app in ${city}`,
+      `Full-stack React Native & Next.js apps in ${city}`,
+      `Offline-first SQLite & Cloud Sync architecture`,
+    ];
+
+    const title = `${primaryKeyword} | Codube`;
+    const h1 = primaryKeyword;
+    const metaDescription = `Looking for ${primaryKeyword}? Codube builds patient booking apps, multi-branch clinic systems, and offline-first React mobile apps. 100% source code ownership. Starting at ${displayPrice}.`;
+    const subheadline = `We engineer high-performance mobile apps with offline-first local caching, seamless cross-platform React Native codebases, and instant push notifications for businesses in ${city} (${hub}).`;
+    const localTrustNote = `Engineered for iOS and Android with 100% GitHub repository ownership and guaranteed production delivery for ${city} teams.`;
+
+    const targetKeywords = [
+      primaryKeyword.toLowerCase(),
+      `mobile app development company in ${city.toLowerCase()}`,
+      `patient booking mobile app ${city.toLowerCase()}`,
+      `multi-branch clinic app ${city.toLowerCase()}`,
+      `react native app development ${city.toLowerCase()}`,
+      `offline-first mobile app`,
+      `hire app developers in ${city.toLowerCase()}`,
+      `healthcare mobile app development ${city.toLowerCase()}`,
+    ];
+
+    const faqs = [
+      {
+        question: `Why choose Codube for ${primaryKeyword}?`,
+        answer: `Codube develops native-speed iOS and Android apps using React Native and Next.js backends. Led by National Hackathon Winner Abhishek Jain, our team delivers complete app builds with full source code ownership, clean App Store / Play Store deployment, and zero monthly lock-ins.`,
+      },
+      {
+        question: `Can you build a patient booking mobile app for clinics in ${city}?`,
+        answer: `Yes! We specialize in patient-facing mobile apps with instant doctor slot booking, push notifications for appointment reminders, automated WhatsApp confirmations, and secure digital prescription access.`,
+      },
+      {
+        question: `How does multi-branch clinic management work on mobile?`,
+        answer: `Doctors and clinic managers can track live patient queues, monitor daily revenue, manage token calls, and review diagnostics across multiple hospital or clinic branches from a single unified mobile dashboard.`,
+      },
+      {
+        question: `What is Offline-first SQLite & Cloud Sync architecture?`,
+        answer: `Our apps store critical data locally using SQLite, allowing users and staff to continue working even during poor internet connectivity. When the connection resumes, data automatically reconciles and syncs with the central cloud PostgreSQL database without conflicts.`,
+      },
+      {
+        question: `Do we own 100% of the mobile app source code?`,
+        answer: `Yes, 100%. You receive the complete mobile repository, backend API codebase, Figma design files, and deployment instructions for Google Play and Apple App Store.`,
+      },
+    ];
+
+    return {
+      primaryKeyword,
+      title,
+      h1,
+      metaDescription,
+      secondaryKeywords,
+      targetKeywords,
+      subheadline,
+      localTrustNote,
+      faqs,
+      showWhatsAppSimulator: false,
+      featureImage: "/images/services/clinic-systems.jpg",
+      featureImageAlt: `Custom Healthcare & Mobile App Architecture in ${city}`,
+    };
+  }
+
+  // 5. Clinic & Healthcare Systems
+  if (
+    service.id === "clinic-website-and-appointment-system" ||
+    service.id === "dental-clinic-website-development"
+  ) {
+    const primaryKeyword = `Clinic Website & WhatsApp Appointment Booking System in ${city}`;
+
+    const secondaryKeywords = [
+      `24/7 WhatsApp AI receptionist for clinics in ${city}`,
+      `Diagnostic lab & token queue management system in ${city}`,
+      `ABDM & HIPAA compliant patient records`,
+      `100% source code ownership with zero monthly retainers`,
+    ];
+
+    const title = `${primaryKeyword} | Codube`;
+    const h1 = primaryKeyword;
+    const metaDescription = `Looking for ${primaryKeyword}? Codube engineers high-speed clinic websites, live token queues, and 24/7 WhatsApp booking bots. 100% IP ownership. Starting at ${displayPrice}.`;
+    const subheadline = `Convert patient inquiries into confirmed consultations with 24/7 WhatsApp appointment bots, live token queues, and ABDM-compliant clinic software in ${city} (${hub}).`;
+    const localTrustNote = `Proven architecture trusted by 50,000+ enrolled medical professionals on ScanTaker platform with 100% full source code ownership.`;
+
+    const targetKeywords = [
+      primaryKeyword.toLowerCase(),
+      `clinic website development ${city.toLowerCase()}`,
+      `whatsapp appointment booking system ${city.toLowerCase()}`,
+      `dental clinic website in ${city.toLowerCase()}`,
+      `live token queue management ${city.toLowerCase()}`,
+      `diagnostic lab booking portal ${city.toLowerCase()}`,
+      `abdm hipaa clinic software`,
+    ];
+
+    const faqs = [
+      {
+        question: `Why choose Codube for ${primaryKeyword}?`,
+        answer: `Codube has deep domain expertise in healthcare digital platforms. Abhishek Jain engineered platforms trusted by 50,000+ doctors across India. We deliver complete clinic platforms with 24/7 WhatsApp automated appointment booking in 7 days with 100% full GitHub source code ownership.`,
+      },
+      {
+        question: `How does the 24/7 WhatsApp AI receptionist benefit our clinic in ${city}?`,
+        answer: `Patients in ${city} prefer WhatsApp over phone calls. Our AI receptionist confirms doctor appointments, sends directions, answers consultation fees, and reschedules visits 24/7 within 2 seconds.`,
+      },
+      {
+        question: `How does the diagnostic lab & token queue management system work?`,
+        answer: `Patients can see real-time token numbers on their phones or digital waiting-room screens, drastically reducing clinic crowding and boosting patient satisfaction ratings.`,
+      },
+      {
+        question: `Are patient records ABDM and HIPAA compliant?`,
+        answer: `Yes. All patient records, prescriptions, and diagnostic reports are encrypted at rest and in transit following strict data privacy protocols.`,
+      },
+      {
+        question: `Do we own the software or pay monthly fees?`,
+        answer: `You own 100% of the software and codebase on day one. Unlike generic healthcare SaaS tools charging hefty monthly per-doctor subscriptions, Codube transfers complete ownership to you.`,
+      },
+    ];
+
+    return {
+      primaryKeyword,
+      title,
+      h1,
+      metaDescription,
+      secondaryKeywords,
+      targetKeywords,
+      subheadline,
+      localTrustNote,
+      faqs,
+      showWhatsAppSimulator: true,
+      featureImage: "/images/services/clinic-systems.jpg",
+      featureImageAlt: `Live Clinic Suite with ABDM & HIPAA Security in ${city}`,
+    };
+  }
+
+  // 6. Generic Default Fallback for remaining services
+  const primaryKeyword = `${service.name} in ${city}`;
+  const secondaryKeywords = [
+    `Turnkey 7-day development in ${city}`,
+    `Sub-second performance & modern Next.js stack`,
+    `100% full source code & GitHub IP ownership`,
+    `24/7 WhatsApp lead capture & automated CRM sync`,
+  ];
+  const title = `${service.name} in ${city} | Best Rated Agency | Codube`;
+  const h1 = `${service.name} in ${city}`;
+  const metaDescription = `Looking for ${service.name.toLowerCase()} in ${city}? Codube builds sub-second digital systems and 24/7 WhatsApp AI bots delivered in ${service.deliveryDays}. Starting at ${displayPrice}. 100% IP Ownership.`;
+  const subheadline = `We help businesses in ${city} (${hub}) grow faster with high-converting digital products and 24/7 WhatsApp AI automation delivered in ${service.deliveryDays}.`;
+  const localTrustNote = `Serving business leaders, clinics, and growth brands across ${city} with 100% source code ownership and guaranteed ${service.deliveryDays} delivery.`;
+
+  const targetKeywords = [
+    `${service.name.toLowerCase()} in ${city.toLowerCase()}`,
+    `best ${service.shortName.toLowerCase()} in ${city.toLowerCase()}`,
+    `${service.shortName.toLowerCase()} agency ${city.toLowerCase()}`,
+    `hire ${service.shortName.toLowerCase()} ${city.toLowerCase()}`,
+    `top software company in ${city.toLowerCase()}`,
+  ];
+
+  const faqs = [
+    {
+      question: `Why choose Codube as your ${service.shortName} partner in ${city}?`,
+      answer: `Codube is led directly by Abhishek Jain, a 1st Rank National Hackathon winner. Unlike generic agencies in ${city} that trap clients in slow 3-month retainers, we deliver turnkey, production-grade solutions in ${service.deliveryDays} with 100% full source code ownership.`,
+    },
+    {
+      question: `How much does ${service.shortName.toLowerCase()} cost for businesses in ${city}?`,
+      answer: `We operate on transparent, productized pricing starting at ${displayPrice} with zero hidden agency markups or mandatory monthly retainers.`,
+    },
+    {
+      question: `Do you provide support and maintenance after launching in ${city}?`,
+      answer: `Yes! Every build includes post-launch monitoring, staff handover training, and optional managed cloud/AI maintenance so your system runs flawlessly 24/7.`,
+    },
+    ...service.faqs.slice(0, 2),
+  ];
+
+  const showSim = service.category === "ai" || service.category === "web";
+  const featImg =
+    service.category === "ai"
+      ? "/images/services/ai-development.jpg"
+      : service.category === "custom"
+      ? "/images/services/custom-software.jpg"
+      : "/images/hero-laptop.png";
+
+  return {
+    primaryKeyword,
+    title,
+    h1,
+    metaDescription,
+    secondaryKeywords,
+    targetKeywords,
+    subheadline,
+    localTrustNote,
+    faqs,
+    showWhatsAppSimulator: showSim,
+    featureImage: featImg,
+    featureImageAlt: `${service.name} in ${city}`,
+  };
+}
 
 export function buildSeoSlug(serviceId: string, locationId: string): string {
   return `${serviceId}-in-${locationId}`;
@@ -1656,8 +2119,9 @@ export function getSeoPageData(slug: string): GeneratedSeoPage | null {
     const parts = slug.split("-in-");
     if (parts.length !== 2) return null;
 
-    const [serviceId, locationId] = parts;
-    const service = SEO_SERVICES.find((s) => s.id === serviceId);
+    let [rawServiceId, locationId] = parts;
+    const resolvedServiceId = SERVICE_ALIASES[rawServiceId] || rawServiceId;
+    const service = SEO_SERVICES.find((s) => s.id === resolvedServiceId);
     const location = SEO_LOCATIONS.find((l) => l.id === locationId);
 
     if (!service || !location) return null;
@@ -1669,48 +2133,24 @@ export function getSeoPageData(slug: string): GeneratedSeoPage | null {
         : "₹19,999 One-Time"
       : service.startingPrice.split("(")[0].trim();
 
-    const title = `${service.name} in ${location.city} | Best Rated Agency | Codube`;
-    const metaDescription = `Looking for the best ${service.name.toLowerCase()} in ${location.city}? Codube builds high-speed websites & 24/7 WhatsApp AI agents delivered in ${service.deliveryDays}. Starting at ${displayPrice}. 100% IP Ownership.`;
-    const h1 = `${service.name} in ${location.city}`;
-    const subheadline = `We help businesses in ${location.city} (${location.localHubName}) grow faster with high-converting digital products and 24/7 WhatsApp AI automation that books appointments while you sleep.`;
-
-    const localTrustNote = `Serving business leaders, clinics, and growth brands across ${location.city} with 100% source code ownership and guaranteed ${service.deliveryDays} delivery.`;
-
-    const targetKeywords = [
-      `${service.name.toLowerCase()} in ${location.city.toLowerCase()}`,
-      `best ${service.shortName.toLowerCase()} in ${location.city.toLowerCase()}`,
-      `${service.shortName.toLowerCase()} agency ${location.city.toLowerCase()}`,
-      `hire ${service.shortName.toLowerCase()} ${location.city.toLowerCase()}`,
-      `top software company in ${location.city.toLowerCase()}`,
-    ];
-
-    const localizedFaqs = [
-      {
-        question: `Why choose Codube as your ${service.shortName} partner in ${location.city}?`,
-        answer: `Codube is led directly by Abhishek Jain, a 1st Rank National Hackathon winner. Unlike generic agencies in ${location.city} that trap clients in slow 3-month retainers, we deliver turnkey, production-grade solutions in ${service.deliveryDays} with 100% full source code ownership.`,
-      },
-      {
-        question: `How much does ${service.shortName.toLowerCase()} cost for businesses in ${location.city}?`,
-        answer: `We operate on transparent, productized pricing starting at ${displayPrice} with zero hidden agency markups or mandatory monthly retainers.`,
-      },
-      {
-        question: `Do you provide support and maintenance after launching in ${location.city}?`,
-        answer: `Yes! Every build includes post-launch monitoring, staff handover training, and optional managed cloud/AI maintenance so your system runs flawlessly 24/7.`,
-      },
-      ...service.faqs.slice(0, 2),
-    ];
+    const cluster = getKeywordCluster(service, location, displayPrice);
 
     return {
       slug,
-      title,
-      metaDescription,
+      title: cluster.title,
+      metaDescription: cluster.metaDescription,
       service,
       location,
-      h1,
-      subheadline,
-      localTrustNote,
-      targetKeywords,
-      faqs: localizedFaqs,
+      h1: cluster.h1,
+      primaryKeyword: cluster.primaryKeyword,
+      secondaryKeywords: cluster.secondaryKeywords,
+      subheadline: cluster.subheadline,
+      localTrustNote: cluster.localTrustNote,
+      targetKeywords: cluster.targetKeywords,
+      faqs: cluster.faqs,
+      showWhatsAppSimulator: cluster.showWhatsAppSimulator,
+      featureImage: cluster.featureImage,
+      featureImageAlt: cluster.featureImageAlt,
     };
   }
 
@@ -1724,6 +2164,8 @@ export function getSeoPageData(slug: string): GeneratedSeoPage | null {
   const displayPrice = service.startingPrice.includes("INR") || service.startingPrice.includes("₹")
     ? service.startingPrice.replace("INR ", "₹")
     : service.startingPrice.split("(")[0].trim();
+
+  const cluster = getKeywordCluster(service, location, displayPrice);
 
   const title = `${service.name} | Modern Software & AI Engineering Studio | Codube`;
   const metaDescription = `${service.headline}. ${service.subheadline} Starting at ${displayPrice}. 100% Full Source Code & GitHub Ownership.`;
@@ -1747,10 +2189,15 @@ export function getSeoPageData(slug: string): GeneratedSeoPage | null {
     service,
     location,
     h1,
+    primaryKeyword: service.name,
+    secondaryKeywords: cluster.secondaryKeywords,
     subheadline,
     localTrustNote,
     targetKeywords,
     faqs: service.faqs,
+    showWhatsAppSimulator: cluster.showWhatsAppSimulator,
+    featureImage: cluster.featureImage,
+    featureImageAlt: cluster.featureImageAlt,
   };
 }
 

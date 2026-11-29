@@ -106,19 +106,45 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
+  const TOP_PERFORMING_SLUGS = new Set([
+    "custom-software-development-company-in-toronto",
+    "ai-workflow-automation-services-in-austin",
+    "custom-software-development-company-in-new-york",
+    "website-development-company-in-kolkata",
+    "mobile-app-development-company-in-san-francisco",
+    "custom-software-development-company-in-melbourne",
+    "custom-software-development-company-in-gurgaon",
+  ]);
+
   const allSlugs = getAllSeoSlugs();
-  const programmaticSeoRoutes: MetadataRoute.Sitemap = allSlugs.map((slug) => ({
-    url: `${baseUrl}/services/${slug}`,
-    lastModified: lastModDate,
-    changeFrequency: "weekly",
-    priority:
+  const programmaticSeoRoutes: MetadataRoute.Sitemap = allSlugs.map((slug) => {
+    let priority = 0.8;
+    if (TOP_PERFORMING_SLUGS.has(slug)) {
+      priority = 0.95;
+    } else if (
+      slug.includes("toronto") ||
+      slug.includes("austin") ||
+      slug.includes("new-york") ||
+      slug.includes("kolkata") ||
+      slug.includes("san-francisco") ||
+      slug.includes("melbourne") ||
+      slug.includes("gurgaon") ||
       slug.includes("jaipur") ||
       slug.includes("dubai") ||
       slug.includes("bangalore") ||
-      slug.includes("new-york")
-        ? 0.85
-        : 0.8,
-  }));
+      slug.includes("london") ||
+      slug.includes("singapore")
+    ) {
+      priority = 0.88;
+    }
+
+    return {
+      url: `${baseUrl}/services/${slug}`,
+      lastModified: lastModDate,
+      changeFrequency: TOP_PERFORMING_SLUGS.has(slug) ? "daily" : "weekly",
+      priority,
+    };
+  });
 
   return [...coreRoutes, ...toolRoutes, ...programmaticSeoRoutes];
 }
