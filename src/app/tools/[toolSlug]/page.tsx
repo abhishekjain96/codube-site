@@ -4,7 +4,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { FREE_TOOLS, getToolBySlug } from "@/data/toolsData";
 import ToolRunnerClient from "./ToolRunnerClient";
-import { ChevronRight, Sparkles } from "lucide-react";
+import BookServiceButton from "@/components/BookServiceButton";
+import { GsapReveal } from "@/components/GsapAnimations";
+import { ChevronRight, Sparkles, MessageCircle } from "lucide-react";
 
 interface PageProps {
   params: {
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const tool = getToolBySlug(params.toolSlug);
   if (!tool) return {};
 
-  const canonicalUrl = `https://codube.com/tools/${tool.id}`;
+  const canonicalUrl = `https://www.codube.com/tools/${tool.id}`;
 
   return {
     title: tool.metaTitle,
@@ -69,7 +71,7 @@ export default function DynamicToolPage({ params }: PageProps) {
     "@type": "WebApplication",
     name: tool.name,
     description: tool.metaDescription,
-    url: `https://codube.com/tools/${tool.id}`,
+    url: `https://www.codube.com/tools/${tool.id}`,
     applicationCategory: "BusinessApplication",
     operatingSystem: "All",
     offers: {
@@ -80,7 +82,7 @@ export default function DynamicToolPage({ params }: PageProps) {
     creator: {
       "@type": "Organization",
       name: "Codube",
-      url: "https://codube.com",
+      url: "https://www.codube.com",
       founder: {
         "@type": "Person",
         name: "Abhishek Jain",
@@ -211,6 +213,45 @@ export default function DynamicToolPage({ params }: PageProps) {
               ))}
             </div>
           </section>
+
+          {/* Bottom Obsidian Conversion Banner */}
+          <GsapReveal delay={0.1}>
+            <section className="mt-16 rounded-3xl p-8 sm:p-12 bg-slate-950 text-white border border-slate-800 relative overflow-hidden shadow-2xl">
+              <div className="absolute -top-20 -right-20 w-72 h-72 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
+              <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                <div className="space-y-2.5 max-w-2xl">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-mono font-bold text-emerald-400">
+                    <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>NEED THIS AUTOMATED AT SCALE?</span>
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                    Want Codube to Build a Custom {tool.name} Workflow for Your Business?
+                  </h3>
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    Launch a dedicated Next.js platform, database pipeline, and 24/7 AI assistant in 7 days — starting with a 48-hour live interactive staging preview.
+                  </p>
+                </div>
+
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto shrink-0">
+                  <BookServiceButton
+                    service={`Custom AI & Automation (${tool.name})`}
+                    contextNote={`From Free Tool: ${tool.name}`}
+                    label="Book Custom Automation"
+                    className="w-full sm:w-auto px-7 py-3.5 rounded-full text-sm font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-lg transition-all active:scale-95 inline-flex items-center justify-center gap-2"
+                  />
+                  <a
+                    href={`https://wa.me/919672660338?text=${encodeURIComponent(`Hi Abhishek, I was using ${tool.name} on Codube and want a custom automated system built for my business.`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto px-6 py-3.5 rounded-full text-sm font-semibold bg-white/10 text-white hover:bg-white/20 border border-white/15 transition-all inline-flex items-center justify-center gap-2"
+                  >
+                    <MessageCircle className="w-4 h-4 text-emerald-400" aria-hidden="true" />
+                    <span>WhatsApp Chat</span>
+                  </a>
+                </div>
+              </div>
+            </section>
+          </GsapReveal>
         </div>
       </main>
     </>

@@ -5,9 +5,12 @@ import CtaBanner from "@/components/CtaBanner";
 import { getSiteContent } from "@/lib/storage";
 
 export const metadata: Metadata = {
-  title: "From Idea to Launch — Codube Development Process",
+  title: "From Idea to Launch in 7 Days — Codube Development Process",
   description:
-    "A simple, transparent and result-driven development process that turns your idea into a real, scalable product. Clear milestones, collaborative sprints, and fast delivery.",
+    "A transparent, agile software engineering process that turns your idea into a live, conversion-engineered digital product with 100% source code ownership.",
+  alternates: {
+    canonical: "https://www.codube.com/process",
+  },
 };
 
 export default function ProcessPage() {

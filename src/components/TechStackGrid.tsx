@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
-import { Users, Handshake, Rocket, Sparkles } from "lucide-react";
+import { Rocket } from "lucide-react";
+import { GsapReveal, GsapStaggerGroup, GsapCounter } from "./GsapAnimations";
 
 interface TechStackGridProps {
   content?: any;
@@ -126,11 +126,12 @@ export default function TechStackGrid({ content }: TechStackGridProps) {
         </div>
 
         {/* Tech Badges Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4 mb-14">
+        <GsapStaggerGroup className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4 mb-14" stagger={0.05}>
           {techItems.map((tech) => (
             <div
               key={tech.name}
-              className="rounded-2xl p-4 text-center bg-white border border-slate-200/90 hover:border-emerald-500/50 hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center gap-2.5 shadow-2xs hover:shadow-md"
+              data-gsap-card
+              className="h-full rounded-2xl p-4 text-center bg-white border border-slate-200/90 hover:border-emerald-500/50 hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center gap-2.5 shadow-2xs hover:shadow-md"
             >
               <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center transition-transform">
                 {tech.svg}
@@ -145,10 +146,10 @@ export default function TechStackGrid({ content }: TechStackGridProps) {
               </div>
             </div>
           ))}
-        </div>
+        </GsapStaggerGroup>
 
         {/* High-Impact Stats Container */}
-        <div className="relative rounded-3xl p-6 sm:p-8 lg:p-10 bg-white border border-slate-200 shadow-sm overflow-hidden">
+        <GsapReveal className="relative rounded-3xl p-6 sm:p-8 lg:p-10 bg-white border border-slate-200 shadow-sm overflow-hidden">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             {/* Left: Highlight Pill */}
             <div className="md:col-span-4 flex items-center justify-center md:justify-start gap-4">
@@ -173,7 +174,7 @@ export default function TechStackGrid({ content }: TechStackGridProps) {
               <div className="sm:px-6 first:pl-0 pt-4 sm:pt-0">
                 <div className="flex items-center justify-center sm:justify-start gap-2 mb-1">
                   <span className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight">
-                    10+
+                    <GsapCounter end={10} suffix="+" />
                   </span>
                 </div>
                 <div className="text-xs sm:text-sm font-bold text-slate-800">
@@ -187,21 +188,21 @@ export default function TechStackGrid({ content }: TechStackGridProps) {
               <div className="sm:px-6 pt-4 sm:pt-0">
                 <div className="flex items-center justify-center sm:justify-start gap-2 mb-1">
                   <span className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight">
-                    7 Days
+                    <GsapCounter end={7} suffix=" Days" />
                   </span>
                 </div>
                 <div className="text-xs sm:text-sm font-bold text-slate-800">
                   Guaranteed Turnaround
                 </div>
                 <div className="text-[11px] text-slate-500 mt-0.5">
-                  On turnkey business packages
+                  On turnkey business builds
                 </div>
               </div>
 
               <div className="sm:px-6 pt-4 sm:pt-0">
                 <div className="flex items-center justify-center sm:justify-start gap-2 mb-1">
                   <span className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight">
-                    100%
+                    <GsapCounter end={100} suffix="%" />
                   </span>
                 </div>
                 <div className="text-xs sm:text-sm font-bold text-slate-800">
@@ -213,7 +214,7 @@ export default function TechStackGrid({ content }: TechStackGridProps) {
               </div>
             </div>
           </div>
-        </div>
+        </GsapReveal>
       </div>
     </section>
   );

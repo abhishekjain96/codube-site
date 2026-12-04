@@ -8,6 +8,8 @@ import MouseGlow from "@/components/MouseGlow";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import SmoothScroll from "@/components/SmoothScroll";
 import DynamicTabTitle from "@/components/DynamicTabTitle";
+import BookingModal from "@/components/BookingModal";
+import { ScrollProgressBar } from "@/components/MotionPrimitives";
 import "./globals.css";
 
 const BASE = "https://www.codube.com";
@@ -132,6 +134,7 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-[#FAFAFA] text-slate-900 selection:bg-emerald-500 selection:text-white min-h-screen flex flex-col antialiased overflow-x-hidden font-sans">
+        <ScrollProgressBar />
         <DynamicTabTitle />
         <SmoothScroll>
           <MouseGlow />
@@ -139,6 +142,7 @@ export default function RootLayout({
           <main className="flex-grow">{children}</main>
           <Footer />
           <FloatingWhatsApp />
+          <BookingModal />
         </SmoothScroll>
       </body>
 

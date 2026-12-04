@@ -81,13 +81,15 @@ export default function DirectoryClient() {
     );
   }, [activeTab, search]);
 
+  const totalIndexCount = SEO_SERVICES.length * SEO_LOCATIONS.length + FREE_TOOLS.length;
+
   const tabs = [
-    { id: "all", label: "All Index (1,840+ Pages)" },
-    { id: "jaipur", label: "📍 Jaipur & Rajasthan (16)" },
-    { id: "india", label: "🇮🇳 Indian Metros (24)" },
-    { id: "global", label: "🌍 Global Hubs (24)" },
-    { id: "tools", label: "🛠️ 40 Free AI Tools" },
-    { id: "services", label: "⚡ 28 Core Services" },
+    { id: "all", label: `All Index (${totalIndexCount.toLocaleString()}+ Pages)` },
+    { id: "jaipur", label: `Jaipur & Rajasthan (${jaipurLocs.length})` },
+    { id: "india", label: `Indian Metros (${indiaLocs.length})` },
+    { id: "global", label: `Global Hubs (${globalLocs.length})` },
+    { id: "tools", label: `${FREE_TOOLS.length} Free AI Tools` },
+    { id: "services", label: `${SEO_SERVICES.length} Core Services` },
   ];
 
   return (

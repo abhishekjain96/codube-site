@@ -54,7 +54,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "Looking for a reliable website development partner? Codube designs and engineers award-winning, conversion-focused websites that load in under 1 second, capture maximum customer leads, and rank on Google.",
     features: ["Ultra-Fast Next.js 14 and Tailwind CSS Architecture", "99+ Google PageSpeed and Core Web Vitals Optimization", "24/7 WhatsApp AI Receptionist Lead Bot Integration", "Interactive Booking and Dynamic Appointment Forms", "Google Maps Local SEO and Schema Markup", "Full Source Code and 100% GitHub IP Ownership"],
     deliverables: ["5 to 10 Custom Designed Responsive Pages", "Mobile-First Responsive Layout (iOS/Android)", "Automated WhatsApp Lead Notification System", "Custom Admin Dashboard for Content and Image Updates", "Complete SSL, CDN and Edge Hosting Setup"],
-    startingPrice: "$999 (INR 19,999 for India)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "7 Days",
     faqs: [
       {
@@ -85,7 +85,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "Automate your customer conversations and stop losing qualified leads. Codube builds intelligent AI chatbots that understand your product catalog, integrate with your CRM, and operate around the clock.",
     features: ["Custom Fine-Tuned LLM and Knowledge Base Training", "Multi-Channel: Web, WhatsApp, Telegram and CRM", "Automated Appointment Booking and Lead Qualification", "Zero Human Staff Dependency for Level-1 Inquiries", "Instant 2-Second Natural Language Response Times", "End-to-End Enterprise Privacy and Data Encryption"],
     deliverables: ["Custom Embedded Web Chatbot Widget", "Trained Knowledge Base on your PDFs and FAQs", "Google Sheets and CRM Auto-Sync Webhook", "Full Conversation History Analytics Dashboard"],
-    startingPrice: "$499 (INR 14,999 for India)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "3 to 5 Days",
     faqs: [
       {
@@ -116,7 +116,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "90% of customers prefer chatting over WhatsApp. Codube sets up official WhatsApp Cloud API automation and custom AI agents that reply within 2 seconds, qualify prospects, and book paid consultations.",
     features: ["Official Meta WhatsApp Cloud API Green-Tick Setup", "Instant Automated 2-Second Inquiry Replies", "Dynamic Calendar and Slot Confirmation Bot", "Automated Follow-Up Sequences and Payment Links", "Direct Sync with Google Sheets, Zoho and HubSpot", "Zero Monthly Retainer Agency Model"],
     deliverables: ["Verified WhatsApp API Setup and Phone Number Config", "Custom Natural Language Booking Flow", "CRM and Google Calendar Webhook Integrations", "Testing, Launch and Staff Handover Training"],
-    startingPrice: "$499 (INR 14,999 for India)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "3 Days",
     faqs: [
       {
@@ -147,7 +147,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "From complex enterprise workflow tools to multi-tenant SaaS architectures, Codube crafts bulletproof custom software tailored to your exact business specifications.",
     features: ["Enterprise Multi-Role Admin and Customer Portals", "High-Throughput REST and GraphQL API Engineering", "PostgreSQL, Redis and Cloud Serverless Databases", "Stripe, Razorpay and International Payment Gateways", "Automated CI/CD Pipelines with 99.9% Cloud Uptime", "Engineered by 1st Rank National Hackathon Winner"],
     deliverables: ["Complete Architecture Blueprint and Database Schema", "Front-End and Backend Application Source Code", "Automated Unit and Integration Test Suites", "Production Cloud Deployment and Documentation"],
-    startingPrice: "$2,499 (Milestone-Based)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "2 to 4 Weeks",
     faqs: [
       {
@@ -178,7 +178,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "Built specifically for dental clinics, multispeciality hospitals, and healthcare practices. Codube delivers high-trust medical websites that book 3x more patient appointments automatically.",
     features: ["Doctor Profile and Speciality Showcase Pages", "24/7 WhatsApp AI Receptionist for Appointment Tokens", "Automated Patient Consultation Fee Reminders", "Google Maps Local Healthcare SEO and Review Funnels", "HIPAA-Conscious Data Privacy and Encryption", "Proven on Real Diagnostic and Hospital Platforms"],
     deliverables: ["Turnkey 5-Page Clinic Website (Home, About, Doctors, Services, Contact)", "Automated WhatsApp OPD Booking Bot", "Direct Google Sheets Patient Sync", "Local Doctor SEO and Map Schema Configuration"],
-    startingPrice: "$999 (INR 19,999 Complete)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "7 Days",
     faqs: [
       {
@@ -209,7 +209,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "Real estate buyers expect instantaneous responses. Codube builds high-end luxury property websites integrated with an automated WhatsApp sales bot that sends floor plans, brochures, and schedules site tours.",
     features: ["Luxury Architectural and Floor Plan Showcase Gallery", "Automated WhatsApp Site Visit Booking Bot", "Instant Digital Brochure and Price Sheet Delivery", "Interactive EMI and Loan Eligibility Calculator", "High-Converting Landing Pages for Google and Meta Ads", "Lead Routing to Senior Property Advisors"],
     deliverables: ["Custom Property Showcase Website with Virtual Tours", "WhatsApp Sales Assistant with Instant Brochure Send", "Facebook and Google Ads Lead Webhook Integration", "Agent and Property Management Admin Panel"],
-    startingPrice: "$999 (INR 19,999 for India)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "7 Days",
     faqs: [
       {
@@ -240,7 +240,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "Building a software startup? Don't waste 6 months with slow agencies. Codube is an elite MVP studio that designs, builds, and launches revenue-ready SaaS products in weeks.",
     features: ["Multi-Tenant User Auth (Clerk, NextAuth, OAuth)", "Stripe / LemonSqueezy Recurring Subscription Billing", "Interactive Analytics and Metric Dashboards", "Scalable Serverless Backend (Supabase / PostgreSQL / AWS)", "Clean Reusable Component Architecture", "Production-Grade Security and Role-Based Permissions"],
     deliverables: ["High-Converting SaaS Marketing Landing Page", "Customer App Portal with Billing and Settings", "Admin Super-User Monitoring Console", "Automated Stripe Webhooks and Transactional Emails"],
-    startingPrice: "$2,499 (Milestone-Based)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "2 to 3 Weeks",
     faqs: [
       {
@@ -271,7 +271,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "Next.js is the gold standard of modern web engineering. Codube leverages React Server Components, Turbopack, and Edge API routes to build web applications with zero lag and exceptional SEO.",
     features: ["Next.js 14 App Router and React Server Components", "Dynamic Incremental Static Regeneration (ISR)", "Sub-200ms Largest Contentful Paint (LCP)", "Complete TypeScript Type Safety", "Integrated Headless CMS or Supabase Backend", "100% SEO Friendly with Automatic Sitemaps and Schema"],
     deliverables: ["Production-Optimized Next.js Source Code", "Vercel or AWS Amplify Deployment", "Lighthouse 95+ Audit Report", "Documentation and Developer Handover"],
-    startingPrice: "$999 (INR 19,999 for India)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "7 Days",
     faqs: [
       {
@@ -302,7 +302,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "Every 100ms of checkout lag costs 1% in lost sales. Codube builds custom modern e-commerce stores engineered for frictionless purchasing, mobile optimization, and high average order value.",
     features: ["Sub-Second Product Browsing and Instant Search", "Frictionless 1-Click Mobile Checkout Funnel", "Stripe, Razorpay, UPI and Apple Pay Integration", "Automated WhatsApp Order Confirmation and Tracking", "Inventory and Order Management Dashboard", "Abandoned Cart Recovery Automation"],
     deliverables: ["Custom E-Commerce Store with Product Catalog", "Payment Gateway and Shipping Integration", "WhatsApp Notification Webhook", "Admin Inventory and Sales Dashboard"],
-    startingPrice: "$1,499 (INR 29,999 for India)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "10 Days",
     faqs: [
       {
@@ -333,7 +333,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "Need specialized engineering firepower without high recruitment agency fees? Hire dedicated developers from Codube led by hackathon-winning talent for your custom project.",
     features: ["Top 1% Vetted Full-Stack and AI Developers", "Direct Slack / WhatsApp Communication and Daily Standups", "Flexible Engagement: Full-Time, Part-Time, or Fixed Sprint", "Zero Overhead: We Handle Infrastructure, Equipment and Taxes", "Fast Onboarding: Developer Starts Within 48 Hours", "Strict Code Reviews and CI/CD Quality Control"],
     deliverables: ["Dedicated Full-Time or Part-Time Software Engineer", "Daily Git Commits and Agile Sprint Reports", "100% Intellectual Property Assigned to You", "Flexible 2-Week Trial Period"],
-    startingPrice: "$1,999 / month or Milestone Quote",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "Start in 48 Hours",
     faqs: [
       {
@@ -364,7 +364,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "Dental patients want fast, reassuring answers on treatment costs and timings. Codube engineers modern dental websites equipped with automated 24/7 WhatsApp AI bots that book consultations in 30 seconds.",
     features: ["Smile Transformation and Before/After Treatment Showcase", "24/7 WhatsApp AI Dental Receptionist for Consultation Booking", "Doctor Credentials and Specialized Dentistry Profiles", "Google Maps Local Dental SEO and Review Aggregator", "Mobile-First 1-Click Call and Directions Buttons", "100% IP and Source Code Ownership"],
     deliverables: ["Custom 5-Page Dental Clinic Website", "Official WhatsApp Booking Assistant", "Google Business Profile Map Schema", "Admin Portal for Patient Reviews and Photo Uploads"],
-    startingPrice: "$999 (INR 19,999 for India)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "7 Days",
     faqs: [
       {
@@ -395,7 +395,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "Whether you need a complete web application from scratch or an elite developer to accelerate your existing roadmap, Codube delivers top-tier engineering with zero recruitment friction.",
     features: ["Full-Stack Frontend and Backend Architectural Mastery", "Next.js, React, Node.js, Python, FastAPI and GraphQL", "PostgreSQL, Supabase, Redis and Edge Data Caching", "Enterprise CI/CD Pipelines and Clean Code Standards", "Direct Founder Architecture Oversight by Abhishek Jain", "Fast 48-Hour Onboarding and Transparent Milestones"],
     deliverables: ["Production-Ready Application Codebase", "Comprehensive API Documentation and Schemas", "Automated Testing Suites (Unit and E2E)", "Cloud Deployment on Vercel, AWS, or GCP"],
-    startingPrice: "$2,499 (Milestone Quote)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "2 to 4 Weeks",
     faqs: [
       {
@@ -426,7 +426,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "Modern businesses run on custom portals. Codube engineers bespoke B2B client and vendor platforms with role-based access control, automated invoice generation, and real-time operational tracking.",
     features: ["Multi-Role Granular Permission Controls (Admin, Vendor, Client)", "Real-Time Data Visualization and Exportable Reports", "Automated Invoice Generation and Payment Tracking", "Secure Document Vault and File Sharing (AWS S3 / Cloudflare)", "Custom Workflows and Order Approval Pipelines", "Encrypted Authentication with Multi-Factor Support"],
     deliverables: ["Fully Functional B2B Portal Web Application", "Interactive Client and Vendor Dashboards", "PDF Invoicing and Accounting Integration", "Complete Admin Configuration System"],
-    startingPrice: "$2,499 (Milestone-Based)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "2 to 3 Weeks",
     faqs: [
       {
@@ -457,7 +457,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "Speed is everything for a startup. Codube takes founders from wireframe to live production MVP in 2 weeks with clean scalable code, frictionless onboarding, and built-in monetization.",
     features: ["14-Day Rapid MVP Turnaround Guarantee", "Core Feature Scoping and Frictionless User Experience", "Stripe / Global Payment Integration on Day 1", "Investor-Ready Architecture and Tech Due-Diligence", "100% Source Code and GitHub IP Assignment", "Mentorship from Hackathon-Winning Founder Abhishek Jain"],
     deliverables: ["Live Production Web or Mobile Application", "Landing Page Engineered for User Acquisition", "Analytics and User Session Recording Setup", "Technical Architecture Pitch Deck Documentation"],
-    startingPrice: "$2,499 (Milestone-Based)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "14 Days",
     faqs: [
       {
@@ -488,7 +488,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "From initial UX prototyping to App Store and Google Play deployment, Codube engineers native-speed cross-platform mobile apps for startups and high-growth brands.",
     features: ["React Native and Flutter Native-Speed Performance", "Offline Data Sync with SQLite / WatermelonDB", "Push Notifications and WhatsApp Webhooks", "Biometric Auth (FaceID / Fingerprint)", "Stripe, Apple Pay and Google Pay Integration", "App Store and Play Store Approval Guarantee"],
     deliverables: ["iOS and Android Production App Builds", "Figma Design System and Interactive Prototype", "Backend API Endpoints and Admin Console", "Store Listing and Submission Management"],
-    startingPrice: "$2,999 (Milestone-Based)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "3 to 5 Weeks",
     faqs: [
       {
@@ -519,7 +519,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "Stop paying staff to copy-paste between spreadsheets. Codube engineers autonomous AI workflows that run 24/7 without fatigue or human error.",
     features: ["Multi-Step Autonomous AI Agent Workflows", "Custom Document and PDF Data Extraction", "Bi-Directional CRM and ERP Auto-Sync", "WhatsApp and Email Trigger Automations", "Zero-Staff Dependency for Operations", "Detailed Execution and Error Logging"],
     deliverables: ["Custom n8n / Python Automation Scripts", "Secure Cloud Webhook Infrastructure", "Executive Monitoring Dashboard", "Complete Workflow Documentation"],
-    startingPrice: "$799 (INR 17,999 for India)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "5 Days",
     faqs: [
       {
@@ -550,7 +550,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "Shopify app bloat kills conversion rates. Codube migrates your storefront to Headless Next.js, slashing load times to under 300ms while keeping your existing Shopify inventory, payments, and fulfillment intact.",
     features: ["Sub-Second Instant Product Browsing", "Zero App-Bloat or Render Lag", "Complete Shopify Storefront API Integration", "Custom 1-Click Checkout Funnel", "Preserved SEO Rankings and Backlink Authority", "Mobile Conversion Rate Optimization"],
     deliverables: ["Headless Next.js Custom Storefront", "Shopify Storefront API Webhook Setup", "Vercel Edge Global CDN Deployment", "Zero Downtime Cutover Guarantee"],
-    startingPrice: "$1,999 (Milestone-Based)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "10 Days",
     faqs: [
       {
@@ -581,7 +581,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "Designed an award-winning layout in Figma? Codube translates your design into clean, hand-crafted Next.js 14 and Tailwind CSS components with fluid responsive layouts and accessible semantic HTML.",
     features: ["100% Pixel-Perfect Match with Figma Mockups", "Clean Modular React Component Hierarchy", "Full Mobile, Tablet and Desktop Responsiveness", "Fluid Framer Motion Micro-Interactions", "99+ Google Lighthouse Performance Score", "Strict TypeScript and Zero Build Errors"],
     deliverables: ["Production-Ready Next.js 14 Codebase", "Complete Tailwind CSS Styling System", "Reusable UI Component Library", "GitHub Repository and Live Vercel Preview"],
-    startingPrice: "$499 (INR 14,999 for India)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "48 Hours",
     faqs: [
       {
@@ -612,7 +612,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "Fitness seekers decide within seconds. Codube builds high-energy fitness club websites with instant 1-click free trial passes, schedule calendars, and automated WhatsApp follow-ups.",
     features: ["Interactive Class Schedule and Trainer Showcase", "24/7 WhatsApp Free Trial Booking Bot", "Membership Tier Comparison and Payment Links", "Google Maps Local Gym SEO and Review Capture", "Direct WhatsApp Lead Sync to Trainer Desk", "Mobile-First Visual Fitness Experience"],
     deliverables: ["High-Impact 5-Page Fitness Website", "Official WhatsApp Trial Booking Assistant", "Google Business Profile Local SEO Setup", "Trainer and Schedule Admin Dashboard"],
-    startingPrice: "$999 (INR 19,999 for India)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "7 Days",
     faqs: [
       {
@@ -643,7 +643,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "Keep 100% of your restaurant profits. Codube builds mouthwatering digital menu websites with instant table booking, takeout ordering, and automated kitchen WhatsApp notifications.",
     features: ["High-Speed Visual Food Menu and Add-On Selection", "0% Commission Direct Ordering Funnel", "Instant Kitchen WhatsApp Order Alerts", "Table Reservation and Private Dining Booking Bot", "Integrated Payment Gateways and Delivery Fees", "Customer Database Ownership for Repeat Promotions"],
     deliverables: ["Custom Branded Restaurant Ordering Website", "Automated WhatsApp Kitchen and Customer Receipts", "Menu and Price Management Admin Portal", "Local Foodie Google Map Schema Setup"],
-    startingPrice: "$999 (INR 19,999 for India)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "7 Days",
     faqs: [
       {
@@ -674,7 +674,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "Designed for car hire agencies and chauffeur services. Codube builds sleek automotive websites where clients can browse fleets, check availability, and lock rental deposits via WhatsApp.",
     features: ["Interactive Fleet Catalog with Specs and Pricing", "Date and Location Pickup/Dropoff Selector", "WhatsApp Rate Quote and ID Verification Bot", "Instant Deposit and Advance Payment Gateway", "Chauffeur Transfer Route Pricing Calculator", "100% Source Code and Fleet Admin Panel"],
     deliverables: ["Custom Luxury Automotive Website", "Automated WhatsApp Booking Desk", "Vehicle Fleet Admin Management Portal", "Google Maps Local Chauffeur SEO"],
-    startingPrice: "$999 (INR 19,999 for India)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "7 Days",
     faqs: [
       {
@@ -705,7 +705,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "Hospitality is about emotion and trust. Codube builds award-winning resort and hotel websites that evoke luxury and convert high-paying travelers directly into direct bookings.",
     features: ["Immersive Full-Screen Suite and Villa Photography", "Direct Date Availability and Room Selection Engine", "24/7 WhatsApp Guest Concierge and Inquiry Bot", "Integrated International Stripe and Domestic UPI", "Zero OTA Booking Commission Fees", "Local Tourist Attraction Guide and Schema"],
     deliverables: ["Turnkey Hospitality Marketing and Booking Website", "WhatsApp Guest Concierge and Tour Bot", "Room Inventory and Tariff Admin Console", "LodgingBusiness Google Rich Schema Setup"],
-    startingPrice: "$1,499 (INR 29,999 for India)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "10 Days",
     faqs: [
       {
@@ -736,7 +736,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "Beauty clients expect effortless luxury. Codube builds glamorous salon and spa websites that let clients choose treatments, select senior stylists, and confirm appointments on WhatsApp.",
     features: ["Visual Treatment Rate Card and Service Duration Guide", "Stylist and Therapist Portfolio Galleries", "24/7 WhatsApp Slot Reservation and Token Bot", "Automated 2-Hour Appointment Reminders", "Package Deals and Gift Voucher Checkout", "Google Maps Local Beauty Salon Schema"],
     deliverables: ["High-End Salon and Spa Showcase Website", "WhatsApp Appointment Booking Assistant", "Service Rate and Stylist Admin Console", "Local Review Capture System"],
-    startingPrice: "$999 (INR 19,999 for India)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "7 Days",
     faqs: [
       {
@@ -767,7 +767,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "Legal clients require unmatched discretion and authority. Codube builds sophisticated law firm websites that convey courtroom mastery, articulate case track records, and capture qualified legal leads.",
     features: ["Partner and Senior Counsel Credential Profiles", "Detailed Practice Area Case Study Breakdown", "Encrypted Confidential Case Evaluation Form", "Direct WhatsApp Legal Intake Routing", "Bar Association Compliance Standard Layouts", "High-Authority Legal Practice Schema Markup"],
     deliverables: ["Sophisticated Corporate Law Firm Website", "Confidential Intake Funnel and Document Vault", "Attorney Profile and Publication Management", "Local Legal Service Google Entity Setup"],
-    startingPrice: "$1,299 (INR 24,999 for India)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "7 Days",
     faqs: [
       {
@@ -798,7 +798,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "For elite architects and interior design studios, your portfolio is your entire reputation. Codube builds museum-quality digital portfolio websites with fluid image galleries that load with zero lag.",
     features: ["Full-Screen High-Res Architectural Project Showcase", "Before/After Interior Transformation Sliders", "Interactive Project Scope and Budget Inquiries", "Matterport 3D and Video Walkthrough Integration", "Sub-Second Image Loading via Edge WebP CDN", "100% Code Ownership and Custom Project Admin"],
     deliverables: ["Custom Luxury Architectural Portfolio Website", "Project Case Study and Gallery Management System", "WhatsApp VIP Consultation Booking Assistant", "Architectural Firm Google Knowledge Graph Setup"],
-    startingPrice: "$1,199 (INR 24,999 for India)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "7 Days",
     faqs: [
       {
@@ -829,7 +829,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "Stop sending expensive paid ad clicks to bloated, confusing homepages. Codube engineers razor-sharp, single-purpose landing pages designed to maximize form fills and direct WhatsApp sales calls.",
     features: ["Ruthlessly Optimized Above-The-Fold Value Proposition", "Frictionless 2-Field Mobile Lead Funnels", "Sub-200ms Largest Contentful Paint (LCP)", "A/B Split-Testing Ready Architecture", "Integrated Tracking: Meta Pixel, Google Tag Manager", "Direct WhatsApp CTA with Pre-Filled UTM Tags"],
     deliverables: ["High-Converting Production Landing Page", "Custom Thank You / Booking Confirmation Page", "Analytics and Conversion Tag Configuration", "Speed and CRO Optimization Report"],
-    startingPrice: "$499 (INR 14,999 for India)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "3 Days",
     faqs: [
       {
@@ -860,7 +860,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "First impressions determine whether users buy or bounce. Codube crafts international-standard UI/UX design systems that combine Apple-level minimalism with futuristic cyber depth.",
     features: ["Comprehensive Figma Design System and Component Tokens", "Interactive High-Fidelity Desktop and Mobile Prototypes", "Obsidian Cyber Dark and Ambient Neon Accent Aesthetics", "Micro-Interactions and Fluid User Flow Wireframing", "Direct Developer Handover Documentation", "Lead by Award-Winning Product Designers"],
     deliverables: ["Complete Figma Master Design File", "Interactive Clickable Prototype for Usability Testing", "Design Tokens (Colors, Typography, Spacing)", "Assets Export (SVG, PNG, Animations)"],
-    startingPrice: "$1,499 (Milestone-Based)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "7 to 10 Days",
     faqs: [
       {
@@ -891,7 +891,7 @@ export const SEO_SERVICES: SeoService[] = [
     description: "Scaling your application backend? Codube architectures cloud serverless pipelines, microservices, and high-concurrency database schemas engineered for 99.99% uptime.",
     features: ["High-Concurrency REST and GraphQL API Design", "PostgreSQL Database Indexing and Connection Pooling", "AWS Lambda, S3, CloudFront and Serverless Edge", "Redis In-Memory Caching and Rate Limiting", "Secure JWT / OAuth Authentication Systems", "Automated CI/CD Deployment with Zero Downtime"],
     deliverables: ["Production-Ready Backend Source Code", "OpenAPI / Swagger Interactive Documentation", "Automated Stress and Security Test Scripts", "Cloud Infrastructure-as-Code Setup"],
-    startingPrice: "$2,499 (Milestone-Based)",
+    startingPrice: "Custom Scoped • Turnkey Delivery",
     deliveryDays: "2 to 4 Weeks",
     faqs: [
       {
@@ -1694,7 +1694,7 @@ function getKeywordCluster(
 
     const title = `${primaryKeyword} | Codube`;
     const h1 = primaryKeyword;
-    const metaDescription = `Looking for ${primaryKeyword}? Codube engineers 24/7 WhatsApp AI receptionists, automated CRM sync, and custom RAG chatbots. Turnkey in 7 days with 100% IP ownership. Starting at ${displayPrice}.`;
+    const metaDescription = `Looking for ${primaryKeyword}? Codube engineers 24/7 WhatsApp AI receptionists, automated CRM sync, and custom RAG chatbots. Turnkey in 7 days with 100% IP ownership. Book a free strategy call.`;
     const subheadline = `Automate customer inquiries, appointment bookings, and sales pipelines in ${city} with intelligent WhatsApp AI agents and automated CRM workflows that work 24/7.`;
     const localTrustNote = `Helping businesses, clinics, and growth teams across ${city} (${hub}) replace manual follow-ups with instant 2-second AI automated booking.`;
 
@@ -1743,7 +1743,7 @@ function getKeywordCluster(
       localTrustNote,
       faqs,
       showWhatsAppSimulator: true,
-      featureImage: "/images/services/ai-development.jpg",
+      featureImage: "/images/redesign/service-whatsapp-ai.jpg",
       featureImageAlt: `Autonomous AI Agents & Enterprise RAG Knowledge Pipeline in ${city}`,
     };
   }
@@ -1770,7 +1770,7 @@ function getKeywordCluster(
 
     const title = `${primaryKeyword} | Codube`;
     const h1 = primaryKeyword;
-    const metaDescription = `Looking for ${primaryKeyword}? Codube engineers high-concurrency custom ERPs, diagnostic lab portals, and business software with 100% source code ownership. Starting at ${displayPrice}.`;
+    const metaDescription = `Looking for ${primaryKeyword}? Codube engineers high-concurrency custom ERPs, diagnostic lab portals, and business software with 100% source code ownership. Book a free strategy call.`;
     const subheadline = `We engineer high-performance, high-concurrency custom software, clinic management suites, and automated ERP engines for businesses across ${city} (${hub}). Delivered turnkey in 7 days.`;
     const localTrustNote = `Engineered with high-concurrency PostgreSQL, enterprise security, and 100% source code ownership for businesses in ${city}.`;
 
@@ -1819,7 +1819,7 @@ function getKeywordCluster(
       localTrustNote,
       faqs,
       showWhatsAppSimulator: false,
-      featureImage: "/images/services/custom-software.jpg",
+      featureImage: "/images/redesign/service-saas-cloud.jpg",
       featureImageAlt: `Enterprise ERP & CRM Operations Engine in ${city}`,
     };
   }
@@ -1847,7 +1847,7 @@ function getKeywordCluster(
 
     const title = `${primaryKeyword} | Codube`;
     const h1 = primaryKeyword;
-    const metaDescription = `Looking for ${primaryKeyword}? Codube designs sub-second Next.js websites with integrated 24/7 WhatsApp lead capture bots. Turnkey launch in 7 days with 100% code ownership. Starting at ${displayPrice}.`;
+    const metaDescription = `Looking for ${primaryKeyword}? Codube designs sub-second Next.js websites with integrated 24/7 WhatsApp lead capture bots. Turnkey launch in 7 days with 100% code ownership. Book a free strategy call.`;
     const subheadline = `Stop losing high-value clients to slow websites. We engineer ultra-fast Next.js 14 web platforms with built-in 24/7 WhatsApp AI receptionist bots for businesses in ${city} (${hub}).`;
     const localTrustNote = `99+ Google PageSpeed guaranteed, delivered turnkey in 7 days with 100% full GitHub repository ownership for ${city} brands.`;
 
@@ -1896,7 +1896,7 @@ function getKeywordCluster(
       localTrustNote,
       faqs,
       showWhatsAppSimulator: true,
-      featureImage: "/images/hero-laptop.png",
+      featureImage: "/images/redesign/service-web-platform.jpg",
       featureImageAlt: `High-Converting Next.js 14 Website Platform in ${city}`,
     };
   }
@@ -1914,7 +1914,7 @@ function getKeywordCluster(
 
     const title = `${primaryKeyword} | Codube`;
     const h1 = primaryKeyword;
-    const metaDescription = `Looking for ${primaryKeyword}? Codube builds patient booking apps, multi-branch clinic systems, and offline-first React mobile apps. 100% source code ownership. Starting at ${displayPrice}.`;
+    const metaDescription = `Looking for ${primaryKeyword}? Codube builds patient booking apps, multi-branch clinic systems, and offline-first React mobile apps. 100% source code ownership. Book a free strategy call.`;
     const subheadline = `We engineer high-performance mobile apps with offline-first local caching, seamless cross-platform React Native codebases, and instant push notifications for businesses in ${city} (${hub}).`;
     const localTrustNote = `Engineered for iOS and Android with 100% GitHub repository ownership and guaranteed production delivery for ${city} teams.`;
 
@@ -1984,7 +1984,7 @@ function getKeywordCluster(
 
     const title = `${primaryKeyword} | Codube`;
     const h1 = primaryKeyword;
-    const metaDescription = `Looking for ${primaryKeyword}? Codube engineers high-speed clinic websites, live token queues, and 24/7 WhatsApp booking bots. 100% IP ownership. Starting at ${displayPrice}.`;
+    const metaDescription = `Looking for ${primaryKeyword}? Codube engineers high-speed clinic websites, live token queues, and 24/7 WhatsApp booking bots. 100% IP ownership. Book a free strategy call.`;
     const subheadline = `Convert patient inquiries into confirmed consultations with 24/7 WhatsApp appointment bots, live token queues, and ABDM-compliant clinic software in ${city} (${hub}).`;
     const localTrustNote = `Proven architecture trusted by 50,000+ enrolled medical professionals on ScanTaker platform with 100% full source code ownership.`;
 
@@ -2047,7 +2047,7 @@ function getKeywordCluster(
   ];
   const title = `${service.name} in ${city} | Best Rated Agency | Codube`;
   const h1 = `${service.name} in ${city}`;
-  const metaDescription = `Looking for ${service.name.toLowerCase()} in ${city}? Codube builds sub-second digital systems and 24/7 WhatsApp AI bots delivered in ${service.deliveryDays}. Starting at ${displayPrice}. 100% IP Ownership.`;
+  const metaDescription = `Looking for ${service.name.toLowerCase()} in ${city}? Codube builds sub-second digital systems and 24/7 WhatsApp AI bots delivered in ${service.deliveryDays}. Book a free strategy call. 100% IP Ownership.`;
   const subheadline = `We help businesses in ${city} (${hub}) grow faster with high-converting digital products and 24/7 WhatsApp AI automation delivered in ${service.deliveryDays}.`;
   const localTrustNote = `Serving business leaders, clinics, and growth brands across ${city} with 100% source code ownership and guaranteed ${service.deliveryDays} delivery.`;
 
@@ -2065,8 +2065,8 @@ function getKeywordCluster(
       answer: `Codube is led directly by Abhishek Jain, a 1st Rank National Hackathon winner. Unlike generic agencies in ${city} that trap clients in slow 3-month retainers, we deliver turnkey, production-grade solutions in ${service.deliveryDays} with 100% full source code ownership.`,
     },
     {
-      question: `How much does ${service.shortName.toLowerCase()} cost for businesses in ${city}?`,
-      answer: `We operate on transparent, productized pricing starting at ${displayPrice} with zero hidden agency markups or mandatory monthly retainers.`,
+      question: `How does booking and scoping work for ${service.shortName.toLowerCase()} in ${city}?`,
+      answer: `Book a 15-minute technical discovery call or message us on WhatsApp. We scope your exact business goals and deliver a clear milestone roadmap in under 2 hours with zero hidden markups or mandatory retainers.`,
     },
     {
       question: `Do you provide support and maintenance after launching in ${city}?`,
@@ -2126,12 +2126,7 @@ export function getSeoPageData(slug: string): GeneratedSeoPage | null {
 
     if (!service || !location) return null;
 
-    const isIndia = location.country === "India";
-    const displayPrice = isIndia
-      ? service.startingPrice.includes("INR") || service.startingPrice.includes("₹")
-        ? service.startingPrice.replace("INR ", "₹")
-        : "₹19,999 One-Time"
-      : service.startingPrice.split("(")[0].trim();
+    const displayPrice = "Custom Scoped";
 
     const cluster = getKeywordCluster(service, location, displayPrice);
 
@@ -2168,7 +2163,7 @@ export function getSeoPageData(slug: string): GeneratedSeoPage | null {
   const cluster = getKeywordCluster(service, location, displayPrice);
 
   const title = `${service.name} | Modern Software & AI Engineering Studio | Codube`;
-  const metaDescription = `${service.headline}. ${service.subheadline} Starting at ${displayPrice}. 100% Full Source Code & GitHub Ownership.`;
+  const metaDescription = `${service.headline}. ${service.subheadline} Book a free strategy call. 100% Full Source Code & GitHub Ownership.`;
   const h1 = service.name;
   const subheadline = service.subheadline;
   const localTrustNote = `Engineered for enterprise reliability, high-converting speed, and 100% full GitHub repository ownership.`;

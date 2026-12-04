@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { GsapReveal } from "./GsapAnimations";
+import { openBookingModal } from "./BookingModal";
 import {
   Trophy,
   Code2,
@@ -23,18 +24,7 @@ interface FounderSectionProps {
 }
 
 export default function FounderSection({ content: initialContent }: FounderSectionProps) {
-  const [content, setContent] = useState<any>(initialContent);
-
-  useEffect(() => {
-    fetch("/api/admin/content")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.content) {
-          setContent(data.content);
-        }
-      })
-      .catch(() => {});
-  }, [initialContent]);
+  const content = initialContent || {};
 
   const founder = content?.founder || {};
   const name = founder.name || "Abhishek Jain";
@@ -77,7 +67,7 @@ export default function FounderSection({ content: initialContent }: FounderSecti
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <GsapReveal className="text-center max-w-3xl mx-auto mb-14 space-y-3">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 shadow-sm">
             <Sparkles className="w-4 h-4 text-emerald-600" />
             <span className="text-xs font-mono font-bold text-emerald-700 tracking-widest uppercase">
@@ -90,12 +80,12 @@ export default function FounderSection({ content: initialContent }: FounderSecti
               CODUBE.
             </span>
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Led by a national coding hackathon champion — building production software with championship-level speed, zero bloat, and enterprise-grade reliability.
+          <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto">
+            National coding hackathon champion building fast, zero-bloat systems.
           </p>
-        </div>
+        </GsapReveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <GsapReveal delay={0.08} className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* LEFT COLUMN: LARGE CINEMATIC FOUNDER PORTRAIT */}
           <div className="lg:col-span-5 flex justify-center">
             <div className="w-full max-w-md relative group">
@@ -266,13 +256,14 @@ export default function FounderSection({ content: initialContent }: FounderSecti
 
             {/* CTA Buttons */}
             <div className="pt-2 flex flex-wrap items-center gap-4">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold bg-slate-950 text-white hover:bg-emerald-600 shadow-sm transition-all group"
+              <button
+                type="button"
+                onClick={() => openBookingModal()}
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold bg-slate-950 text-white hover:bg-emerald-600 shadow-sm transition-all group cursor-pointer"
               >
-                <span>Discuss Your Project With Abhishek</span>
+                <span>Book Consultation With Abhishek</span>
                 <ArrowUpRight className="w-4 h-4 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
+              </button>
 
               <a
                 href={`https://wa.me/919672660338?text=${whatsappMessage}`}
@@ -285,7 +276,7 @@ export default function FounderSection({ content: initialContent }: FounderSecti
               </a>
             </div>
           </div>
-        </div>
+        </GsapReveal>
       </div>
     </section>
   );

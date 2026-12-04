@@ -1,32 +1,34 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronDown, HelpCircle, Sparkles } from "lucide-react";
+import { ChevronDown, HelpCircle } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Reveal } from "./MotionPrimitives";
 
 const faqs = [
   {
-    q: "How fast can Codube launch our website or AI bot?",
-    a: "Our Complete Business Growth Kit ($999) and AI WhatsApp Automation Agent ($499) are delivered in 7 days guaranteed. Custom SaaS and multi-branch systems typically launch in 2 to 4 weeks with weekly live staging previews.",
+    q: "How fast can Codube launch our website or WhatsApp AI agent?",
+    a: "Our 24/7 WhatsApp AI Receptionist Sprint launches in 3 days, and our Complete Digital Growth System (Next.js website + WhatsApp AI booking bot) launches turnkey in 7 days guaranteed. Custom SaaS and multi-branch platforms typically ship in 2 to 4 weeks with weekly staging previews.",
   },
   {
-    q: "Who leads the development of our project?",
-    a: "Founder Abhishek Jain (1st Rank National Hackathon Winner) personally architects every system and reviews every line of code. You have direct WhatsApp access to founder-level engineering leadership throughout the project.",
+    q: "Who leads the engineering and architecture of our project?",
+    a: "Founder Abhishek Jain (1st Rank National Hackathon Winner) personally architects every system and reviews every line of code. You get direct WhatsApp and video-call access to founder-level engineering leadership from day one.",
   },
   {
     q: "Do we get 100% full source code and intellectual property ownership?",
-    a: "Yes, 100%. All GitHub source repositories, database structures, cloud credentials, and intellectual property belong entirely to you from day one under our mutual commercial agreement.",
+    a: "Yes, 100%. All GitHub source repositories, database schemas, cloud infrastructure, and intellectual property belong entirely to you upon delivery under a mutual commercial agreement and NDA.",
   },
   {
-    q: "How does the WhatsApp AI Receptionist work?",
-    a: "We configure the official Meta WhatsApp Cloud API under your business name. We train the AI on your exact services, doctor/consultant timings, location, and fees. It replies to incoming customer queries in 2 seconds and automatically confirms bookings into Google Sheets or your CRM.",
+    q: "How does the 24/7 WhatsApp AI Receptionist actually work?",
+    a: "We configure the official Meta WhatsApp Cloud API under your business name and train the AI on your exact services, schedules, locations, and FAQs. It replies to incoming inquiries in under 2 seconds and confirms appointments directly into Google Sheets, Calendar, or your CRM.",
   },
   {
-    q: "Are there any mandatory monthly retainers?",
-    a: "No! Unlike traditional agencies that charge $2,000+ per month indefinitely, our core packages are 100% fixed one-time setups ($499 - $999). We offer optional maintenance (+ $99/mo) only if you want hands-off cloud monitoring.",
+    q: "Are there any mandatory monthly retainers or vendor lock-in?",
+    a: "Never. Unlike traditional agencies that trap businesses in endless retainers and proprietary CMS lock-in, you own the entire platform outright. Optional ongoing cloud & AI monitoring is available only if you want hands-off support.",
   },
   {
-    q: "What warranty and post-launch support do you provide?",
-    a: "Every project includes 30 days of comprehensive post-launch warranty and bug-fixing support free of charge to guarantee seamless production operations.",
+    q: "How do we get started and book a service?",
+    a: "Click any 'Book a Service' button on this site to reserve a 15-minute technical discovery call, or message us directly on WhatsApp. We review your workflow bottlenecks and send a clear implementation roadmap within 2 hours.",
   },
 ];
 
@@ -40,7 +42,7 @@ export default function FaqSection() {
   return (
     <section className="relative py-20 md:py-28 overflow-hidden bg-slate-50" id="faq">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
-        <div className="text-center mb-16 space-y-4">
+        <Reveal className="text-center mb-16 space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 shadow-sm">
             <HelpCircle className="w-3.5 h-3.5 text-emerald-600" />
             <span className="text-xs font-mono font-bold text-emerald-700 tracking-wide uppercase">
@@ -54,7 +56,7 @@ export default function FaqSection() {
               Direct Answers.
             </span>
           </h2>
-        </div>
+        </Reveal>
 
         <div className="space-y-3.5 text-left">
           {faqs.map((faq, idx) => {
@@ -71,6 +73,7 @@ export default function FaqSection() {
                 <button
                   type="button"
                   onClick={() => toggle(idx)}
+                  aria-expanded={isOpen}
                   className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer"
                 >
                   <span className="text-sm sm:text-base font-bold text-slate-900 tracking-tight">
@@ -87,11 +90,21 @@ export default function FaqSection() {
                   </div>
                 </button>
 
-                {isOpen && (
-                  <div className="px-5 pb-5 sm:px-6 sm:pb-6 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal border-t border-slate-100 pt-3">
-                    {faq.a}
-                  </div>
-                )}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-5 pb-5 sm:px-6 sm:pb-6 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal border-t border-slate-100 pt-3">
+                        {faq.a}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}

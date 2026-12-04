@@ -605,7 +605,7 @@ export const FREE_TOOLS: FreeTool[] = [
         "id": "promotion",
         "label": "Special Offer / Pricing (Optional)",
         "type": "text",
-        "defaultValue": "$999 Complete Launch Kit"
+        "defaultValue": "7-Day Turnkey Launch Kit"
       }
     ],
     "outputLabel": "Compliant Google Responsive Search Ad (Headlines & Descriptions)",
@@ -994,7 +994,7 @@ export const FREE_TOOLS: FreeTool[] = [
       ],
       "tips": [
         "Always test the international country code format (e.g. 91 for India, 971 for UAE, 1 for USA).",
-        "Pre-fill the message with the exact source context ('Hi, I saw your $999 package on Codube...').",
+        "Pre-fill the message with the exact source context ('Hi, I want to book the 7-day Growth System on Codube...').",
         "Add a pulsing green badge to your website's floating WhatsApp widget."
       ]
     }
@@ -1397,7 +1397,7 @@ export const FREE_TOOLS: FreeTool[] = [
         "id": "a1",
         "label": "Answer 1",
         "type": "textarea",
-        "defaultValue": "Our Complete Business Growth Kit starts at $999 (one-time), which includes a 5-page sub-second Next.js website, 24/7 WhatsApp AI receptionist, and local SEO setup."
+        "defaultValue": "Our Complete Business Growth System delivers a 5-page sub-second Next.js website, 24/7 WhatsApp AI receptionist, and local SEO setup in 7 days."
       },
       {
         "id": "q2",
@@ -1909,7 +1909,7 @@ export const FREE_TOOLS: FreeTool[] = [
         "id": "finalOffer",
         "label": "Final CTA / Lead Magnet",
         "type": "text",
-        "defaultValue": "Link to our free $999 Growth Kit and interactive WhatsApp demo on Codube"
+        "defaultValue": "Link to book our 7-Day Digital Growth System and interactive WhatsApp demo on Codube"
       }
     ],
     "outputLabel": "Complete 7-Tweet Educational Viral Thread",
@@ -2564,7 +2564,7 @@ export const FREE_TOOLS: FreeTool[] = [
     ],
     "outputLabel": "3-Year Total Cost of Ownership (TCO) & Savings Breakdown",
     "outputFormat": "score",
-    "whatsappHook": "Hi Abhishek, I compared our website costs on Codube. We want to switch from our expensive WordPress setup to your $999 Complete Growth Kit.",
+    "whatsappHook": "Hi Abhishek, I compared our website TCO on Codube. We want to switch from our WordPress setup to a custom Next.js Growth System.",
     "educationalContent": {
       "heading": "The Hidden Tax of Legacy WordPress Sites",
       "paragraphs": [
@@ -2626,7 +2626,7 @@ export const FREE_TOOLS: FreeTool[] = [
         "id": "item1Amount",
         "label": "Line Item 1 Price ($ or \u20b9)",
         "type": "number",
-        "defaultValue": 999
+        "defaultValue": 1500
       },
       {
         "id": "taxPercent",
@@ -2644,7 +2644,7 @@ export const FREE_TOOLS: FreeTool[] = [
     "outputLabel": "Itemized Professional B2B Invoice (Formatted Document)",
     "outputFormat": "code",
     "codeLanguage": "markdown",
-    "whatsappHook": "Hi Abhishek, I generated an invoice on Codube. We're ready to proceed with the $999 Growth Kit for our business.",
+    "whatsappHook": "Hi Abhishek, I generated a B2B invoice on Codube and would like to book a strategy call for our project.",
     "educationalContent": {
       "heading": "B2B Invoicing Best Practices for Fast Payment",
       "paragraphs": [

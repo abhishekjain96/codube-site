@@ -463,7 +463,7 @@ Abhishek Jain`;
       const biz = values.businessName || "Codube Studio";
       const kw = values.targetKeyword || "Web Development Company Jaipur";
       const benefit = values.keyBenefit || "7-Day Guaranteed Delivery & Full Source Code";
-      const promo = values.promotion || "$999 Complete Launch Kit";
+      const promo = values.promotion || "7-Day Turnkey Launch Kit";
 
       const output = `# Google Responsive Search Ad (RSA) Campaign Kit
 **Target Keyword**: ${kw}
@@ -497,8 +497,8 @@ Abhishek Jain`;
 - **Callout Extension 1**: 24/7 WhatsApp Automation
 - **Callout Extension 2**: 7-Day Guaranteed Turnaround
 - **Callout Extension 3**: 1st Rank National Hackathon Winner
-- **Sitelink 1**: View $999 Growth Package (URL: https://codube.com/#pricing)
-- **Sitelink 2**: Test Live WhatsApp Simulator (URL: https://codube.com/#ai-simulator)`;
+- **Sitelink 1**: Book 7-Day Growth System (URL: https://www.codube.com/#book-service)
+- **Sitelink 2**: Test Live WhatsApp Simulator (URL: https://www.codube.com/#ai-simulator)`;
 
       return { result: output };
     }
@@ -547,7 +547,7 @@ Most clinics spend thousands on Meta ads, only to send traffic to a slow website
 Switch to a high-speed Next.js landing page with an automated WhatsApp receptionist.
 Delivered in 7 days. Full source code ownership. Zero monthly lock-in.
 
-👉 Click below to view our $999 Growth Package and test the live AI demo.`;
+👉 Click below to book your 7-Day Digital Growth System and test the live AI demo.`;
 
       return { result: output };
     }
@@ -613,7 +613,7 @@ ${sender}`;
 - **H1 Headline**: Turn Visitors Into Paying Customers with ${offer}
 - **Subheadline**: Stop losing leads to slow replies. ${benefit}
 - **Primary CTA Button**: Get Your Free AI Demo → (Opens WhatsApp)
-- **Secondary CTA Button**: View $999 Growth Package
+- **Secondary CTA Button**: Book a Free Strategy Call
 - **Trust Metrics Bar**: ⚡ 0.2s LCP Load Time • 🏆 1st Rank National Hackathon Winner • 🚀 7-Day Guaranteed Delivery
 
 ---
@@ -644,7 +644,7 @@ ${sender}`;
 ## 5. GUARANTEE & FINAL CALL TO ACTION
 - **Headline**: Ready to 3x Your Bookings in the Next 7 Days?
 - **Subhead**: ${guarantee}
-- **Primary CTA Button**: Launch My Business ($999 Complete Kit) →`;
+- **Primary CTA Button**: Book Your 7-Day Growth System →`;
 
       return { result: output };
     }
@@ -927,10 +927,10 @@ You maintain absolute control over communications. You may terminate automated m
 
 ---
 
-### The Codube Growth Package ROI:
-- **Codube One-Time Setup Investment**: **$999**
+### The Codube Digital Growth System ROI:
+- **Launch Turnaround**: **7 Days Guaranteed**
 - **Projected Payback Period**: **Under 18 Days**
-- **Net 1-Year ROI**: **${Math.round((annualRevenueLost / 999) * 100)}%**
+- **Estimated Annual Upside**: **+$${annualRevenueLost.toLocaleString()} / Year**
 
 ### Conclusion:
 Deploying Codube's 24/7 WhatsApp AI receptionist recovers an estimated **${lostDeals * 12} bookings per year**, turning passive website traffic into predictable revenue while your competitors are asleep.`;
@@ -990,8 +990,8 @@ Deploying Codube's 24/7 WhatsApp AI receptionist recovers an estimated **${lostD
 
     // 20. FAQ Schema Markup Builder
     case "faq-schema-generator": {
-      const q1 = values.q1 || "How much does a custom Next.js website cost?";
-      const a1 = values.a1 || "Our Complete Business Growth Kit starts at $999 (one-time).";
+      const q1 = values.q1 || "How fast can we launch a custom Next.js website and WhatsApp bot?";
+      const a1 = values.a1 || "Our Complete Digital Growth System launches turnkey in 7 business days.";
       const q2 = values.q2 || "How fast can you deliver our website and WhatsApp bot?";
       const a2 = values.a2 || "We guarantee complete deployment within 7 business days.";
       const q3 = values.q3 || "Do you provide source code ownership?";
@@ -1246,8 +1246,8 @@ In this walkthrough, Abhishek Jain demonstrates how to connect official WhatsApp
 08:45 - 7-Day Deployment Framework
 
 🔗 Useful Links:
-- Test the Live WhatsApp Simulator: https://codube.com/#ai-simulator
-- View Codube Growth Kit: https://codube.com/#pricing
+- Test the Live WhatsApp Simulator: https://www.codube.com/#ai-simulator
+- Book Your Growth System: https://www.codube.com/#book-service
 
 ---
 
@@ -1300,7 +1300,7 @@ ${cta} to see a 60-second video walkthrough of how this works live.
     case "twitter-x-thread-writer": {
       const topic = values.topic || "How we built an AI WhatsApp receptionist that generated $42,000 in clinic bookings in 30 days";
       const lessons = values.keyLessons || "1. Replace forms with WhatsApp\n2. Sync Google Sheets\n3. Automated reminders";
-      const offer = values.finalOffer || "Link to our $999 Growth Kit on Codube";
+      const offer = values.finalOffer || "Book a free strategy call on Codube";
 
       const output = `# Viral 7-Tweet Educational Authority Thread on X
 
@@ -1711,8 +1711,8 @@ ${desc}
 - **Monthly Revenue Recovered**: **+$${(convertedMonthly * fee).toLocaleString()}**
 - **Annual Clinic Revenue Lift**: **+$${annualLift.toLocaleString()} / Year**
 
-### The Codube Growth Kit:
-At a one-time price of **$999**, gaining just **3 patients** covers 100% of the entire investment for life.`;
+### The Codube Growth System:
+Gaining just **2–3 extra patients per month** transforms clinic acquisition into a predictable, automated revenue engine.`;
 
       const healthScore = Math.max(68, Math.min(98, Math.round(70 + (annualLift / 60000) * 12)));
 
@@ -1748,7 +1748,7 @@ At a one-time price of **$999**, gaining just **3 patients** covers 100% of the 
 ### Financial Return:
 - **Conservative Incremental Closed Deals**: +4 deals / year
 - **Incremental Commission Unlocked**: **+$${annualLift.toLocaleString()}**
-- **Codube Setup**: One-time $999 (Payback on first site viewing)`;
+- **Codube Delivery**: 7-day turnkey launch (Payback on first site viewing)`;
 
       return {
         result: report,
@@ -1766,9 +1766,8 @@ At a one-time price of **$999**, gaining just **3 patients** covers 100% of the 
       const wpAnnual = plugins + (hosting * 12) + (retainer * 12);
       const wp3Year = wpAnnual * 3;
 
-      const nextJsSetup = 999;
       const nextJsHosting = 20 * 12 * 3; // $20/mo on Vercel/Cloudflare
-      const nextJs3Year = nextJsSetup + nextJsHosting;
+      const nextJs3Year = nextJsHosting;
 
       const savings = wp3Year - nextJs3Year;
       const savingsScore = Math.max(60, Math.min(98, Math.round(62 + (savings / 3500) * 14)));
@@ -1783,11 +1782,11 @@ At a one-time price of **$999**, gaining just **3 patients** covers 100% of the 
 
 ---
 
-### Codube Custom Next.js 14 Setup:
-- One-Time Complete Build ($999 Kit): $999
+### Codube Custom Next.js 14 Architecture:
+- Turnkey Custom Build: Custom Scoped (Zero ongoing licensing fees)
 - Cloud Hosting (Vercel / Cloudflare Edge): $${nextJsHosting.toLocaleString()}
 - Plugin Renewals: $0 (Custom clean TypeScript code)
-- **Total Codube 3-Year Cost**: **$${nextJs3Year.toLocaleString()}**
+- **Total Codube 3-Year Infrastructure Cost**: **$${nextJs3Year.toLocaleString()}**
 
 ---
 
@@ -1807,7 +1806,7 @@ Plus: 10x faster page speed, zero hacked WordPress database vulnerabilities, and
       const seller = values.sellerName || "Codube Technologies";
       const client = values.clientName || "Apex Healthcare Group";
       const desc1 = values.item1Desc || "Complete Business Growth Kit (Next.js 14 Website + 24/7 WhatsApp AI Receptionist)";
-      const price1 = Number(values.item1Amount) || 999;
+      const price1 = Number(values.item1Amount) || 1500;
       const taxRate = Number(values.taxPercent) || 0;
       const terms = values.paymentTerms || "50% upfront, 50% upon final deployment.";
 

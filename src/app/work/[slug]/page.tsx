@@ -9,6 +9,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import CtaBanner from "@/components/CtaBanner";
+import BookServiceButton from "@/components/BookServiceButton";
+import { GsapReveal, GsapParallax } from "@/components/GsapAnimations";
 import { getSiteContent } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
@@ -109,58 +111,68 @@ export default function DynamicProjectPage({ params }: ProjectDetailProps) {
         <div className="absolute top-0 right-1/4 w-[600px] h-[400px] bg-[radial-gradient(circle,rgba(16,185,129,0.08)_0%,transparent_70%)] blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-4xl space-y-6">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="text-xs font-mono font-bold tracking-wider text-emerald-700">
-                {badge}
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-700">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                {status}
-              </span>
-            </div>
-
-            <h1 className="text-4xl sm:text-6xl font-black text-slate-950 tracking-tight leading-[1.1]">
-              {title}
-            </h1>
-
-            {tagline && (
-              <p className="text-xl sm:text-2xl font-semibold text-slate-800">
-                {tagline}
-              </p>
-            )}
-
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-              {description}
-            </p>
-
-            {/* Quick Action Link */}
-            {liveUrl && liveUrl !== "#" && (
-              <div className="pt-2">
-                <a
-                  href={liveUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition-all"
-                >
-                  <span>Visit Live Platform</span>
-                  <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
-                </a>
+          <GsapReveal>
+            <div className="max-w-4xl space-y-6">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="text-xs font-mono font-bold tracking-wider text-emerald-700">
+                  {badge}
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-700">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  {status}
+                </span>
               </div>
-            )}
-          </div>
+
+              <h1 className="text-4xl sm:text-6xl font-black text-slate-950 tracking-tight leading-[1.1]">
+                {title}
+              </h1>
+
+              {tagline && (
+                <p className="text-xl sm:text-2xl font-semibold text-slate-800">
+                  {tagline}
+                </p>
+              )}
+
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+                {description}
+              </p>
+
+              {/* Quick Action Links */}
+              <div className="pt-2 flex flex-wrap items-center gap-3">
+                <BookServiceButton
+                  service={`Build Similar System (${title})`}
+                  contextNote={`Case Study: ${title}`}
+                  label="Book Similar System"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-md transition-all active:scale-95"
+                />
+                {liveUrl && liveUrl !== "#" && (
+                  <a
+                    href={liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-900 border border-slate-200 hover:bg-slate-50 shadow-2xs transition-all"
+                  >
+                    <span>Visit Live Platform</span>
+                    <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+                  </a>
+                )}
+              </div>
+            </div>
+          </GsapReveal>
 
           {/* Featured Device Mockup */}
-          <div className="mt-12 rounded-3xl overflow-hidden border border-slate-200 bg-white p-3 sm:p-6 shadow-xl relative">
-            <Image
-              src={image}
-              alt={`${title} Interface`}
-              width={1400}
-              height={850}
-              unoptimized
-              className="w-full h-auto rounded-2xl object-cover"
-            />
-          </div>
+          <GsapParallax speed={-12}>
+            <div className="mt-12 rounded-3xl overflow-hidden border border-slate-200 bg-white p-3 sm:p-6 shadow-xl relative">
+              <Image
+                src={image}
+                alt={`${title} Interface`}
+                width={1400}
+                height={850}
+                unoptimized
+                className="w-full h-auto rounded-2xl object-cover"
+              />
+            </div>
+          </GsapParallax>
 
           {/* Key Deliverables & Tags */}
           {tags.length > 0 && (

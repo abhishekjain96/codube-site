@@ -1,8 +1,11 @@
 import React from "react";
 import HeroSection from "@/components/HeroSection";
-import WhatsAppSimulator from "@/components/WhatsAppSimulator";
 import MarqueeBanner from "@/components/MarqueeBanner";
-import PricingSection from "@/components/PricingSection";
+import VisualBentoShowcase from "@/components/VisualBentoShowcase";
+import WhatsAppSimulator from "@/components/WhatsAppSimulator";
+import TrustGuaranteesSection from "@/components/TrustGuaranteesSection";
+import WhyChooseUs from "@/components/WhyChooseUs";
+import ServiceBookingSection from "@/components/ServiceBookingSection";
 import ServicesSection from "@/components/ServicesSection";
 import TechStackGrid from "@/components/TechStackGrid";
 import FeaturedProjects from "@/components/FeaturedProjects";
@@ -14,47 +17,50 @@ import CtaBanner from "@/components/CtaBanner";
 import { getSiteContent } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
-export const revalidate = 0; // Dynamic for instant updates
+export const revalidate = 0;
 
 export default function HomePage() {
   const content = getSiteContent();
 
   return (
     <div className="relative">
-      {/* 1. Outcome-Driven Hero Section with Typewriter Effect */}
+      {/* 1. Editorial Hero with Interactive View Tabs & GSAP Reveal */}
       <HeroSection content={content} />
 
-      {/* 2. Interactive Live WhatsApp AI Receptionist Simulator */}
-      <WhatsAppSimulator />
-
-      {/* 3. Marquee Banner */}
+      {/* 2. Continuous Brand Strip */}
       <MarqueeBanner customItems={content?.general?.marqueeText} />
 
-      {/* 4. Transparent Productized Pricing & Packages ($999 Growth Kit) */}
-      <PricingSection />
+      {/* 3. Visual Bento & Interactive Industry Switcher */}
+      <VisualBentoShowcase />
 
-      {/* 5. Featured Healthcare & SaaS Case Studies */}
+      {/* 4. Interactive Live WhatsApp AI Receptionist Simulator */}
+      <WhatsAppSimulator />
+
+      {/* 5. Service Booking Tracks (Zero Pricing, Direct Booking) */}
+      <ServiceBookingSection />
+
+      {/* 6. High-Trust Risk-Reversal Guarantees & Visual Agency Comparison */}
+      <TrustGuaranteesSection />
+      <WhyChooseUs content={content} />
+
+      {/* 7. Featured Healthcare & SaaS Case Studies */}
       <FeaturedProjects content={content} />
 
-      {/* 6. Authenticated Proof Pillars */}
+      {/* 8. Continuous Looping Client Testimonials & Live Proof */}
       <TestimonialsSection content={content} />
 
-      {/* 7. Founder Spotlight: Abhishek Jain (1st Rank Hackathon Winner) */}
-      <FounderSection content={content} />
-
-      {/* 8. What We Build For You (Services Console) */}
+      {/* 9. Visual Capabilities Grid */}
       <ServicesSection content={content} />
 
-      {/* 9. Tech Stack & Impact Stats */}
+      {/* 10. Founder Spotlight & Tech Stack */}
+      <FounderSection content={content} />
       <TechStackGrid content={content} />
 
-      {/* 10. From Idea to Launch in 7 Days (Process Flow) */}
+      {/* 11. 7-Day Visual Sprint Pipeline */}
       <ProcessFlow content={content} showHeroGraphic={false} />
 
-      {/* 11. Frequently Asked Questions */}
+      {/* 12. Concise FAQ & Final Conversion CTA */}
       <FaqSection />
-
-      {/* 12. Bottom Conversion CTA Banner */}
       <CtaBanner content={content} />
     </div>
   );

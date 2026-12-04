@@ -4,7 +4,7 @@ import { FREE_TOOLS } from "@/data/toolsData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.codube.com";
-  const lastModDate = new Date("2026-11-28");
+  const lastModDate = new Date("2026-12-04");
 
   const coreRoutes: MetadataRoute.Sitemap = [
     {
@@ -12,6 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: lastModDate,
       changeFrequency: "daily",
       priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/about`,
+      lastModified: lastModDate,
+      changeFrequency: "monthly",
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/tools`,
@@ -96,6 +102,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: lastModDate,
       changeFrequency: "monthly",
       priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/privacy`,
+      lastModified: lastModDate,
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
+    {
+      url: `${baseUrl}/terms`,
+      lastModified: lastModDate,
+      changeFrequency: "yearly",
+      priority: 0.4,
     },
   ];
 

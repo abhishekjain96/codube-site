@@ -1,16 +1,39 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { addLead } from "@/lib/storage";
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { name, email, phone, service, budget, message } = body;
+    const { name, email, phone, service, timeline, meetingMode, budget, message } = body;
 
     if (!name || !email || !message) {
       return NextResponse.json(
         { error: "Name, email, and message are required." },
         { status: 400 }
       );
+    }
+
+    const scheduleDetails = [
+      timeline ? `Timeline: ${timeline}` : null,
+      meetingMode ? `Mode: ${meetingMode}` : null,
+      budget ? `Scope: ${budget}` : null,
+    ]
+      .filter(Boolean)
+      .join(" | ");
+
+    // Persist lead to storage inbox
+    try {
+      addLead({
+        name,
+        email,
+        phone,
+        service: service || "Service Booking",
+        budget: scheduleDetails || "Strategy Consultation",
+        message,
+      });
+    } catch (storageErr) {
+      console.warn("Lead storage warning:", storageErr);
     }
 
     // Determine notification recipient email & SMTP credentials
@@ -75,8 +98,8 @@ export async function POST(req: NextRequest) {
                     <td style="padding: 10px 0; color: #ffffff; font-size: 14px; font-weight: 600;">${service || "General Inquiry"}</td>
                   </tr>
                   <tr>
-                    <td style="padding: 10px 0; color: #71717a; font-size: 12px; text-transform: uppercase; letter-spacing: 1px;">Budget Range</td>
-                    <td style="padding: 10px 0; color: #B8FF00; font-size: 14px; font-weight: 700;">${budget || "Not specified"}</td>
+                    <td style="padding: 10px 0; color: #71717a; font-size: 12px; text-transform: uppercase; letter-spacing: 1px;">Booking Details</td>
+                    <td style="padding: 10px 0; color: #B8FF00; font-size: 14px; font-weight: 700;">${scheduleDetails || "Strategy Consultation"}</td>
                   </tr>
                 </table>
 

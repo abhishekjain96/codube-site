@@ -34,7 +34,7 @@
         "highlight": false
       },
       {
-        "text": "$999 COMPLETE BUSINESS GROWTH KIT",
+        "text": "CUSTOM SOFTWARE & AI GROWTH SYSTEMS",
         "highlight": true
       },
       {
@@ -50,8 +50,8 @@
     "titleLine1": "Turn Visitors Into Paying Customers with",
     "titleHighlight": "High-Speed Websites & 24/7 WhatsApp AI Agents.",
     "subtitle": "Stop losing leads to slow replies. We build conversion-engineered websites and automated WhatsApp AI receptionists that book appointments and capture leads while you sleep — delivered in 7 days.",
-    "primaryCta": "Get Your Free AI Demo",
-    "secondaryCta": "View $999 Growth Package"
+    "primaryCta": "Book a Service",
+    "secondaryCta": "Try Live AI Demo"
   },
   "services": {
     "badge": "Our Services",
@@ -207,29 +207,27 @@
       "badge": "FEATURED PROJECT 01",
       "status": "Live Product",
       "name": "ScanTaker",
-      "tagline": "A complete diagnostic booking platform for MRI & CT scans.",
-      "description": "A real-world healthcare platform that simplifies MRI and CT scan booking, center management and appointment operations.",
-      "image": "/images/scantaker-mockup.png",
+      "tagline": "Instant MRI & CT Scan Booking Engine",
+      "description": "End-to-end diagnostic scheduling & automated WhatsApp report delivery.",
+      "image": "/images/redesign/project-scantaker-showcase.jpg",
       "liveUrl": "https://scantaker.com",
       "caseStudyUrl": "#",
       "tags": [
-        "Patient Portal",
-        "Admin Panel",
-        "Centre Portal",
-        "Real-time Booking",
-        "Reports & Notifications"
+        "70% Faster Booking",
+        "15+ Scan Centers",
+        "WhatsApp Reports"
       ],
       "results": [
         {
-          "title": "Faster Booking Flow",
+          "title": "Faster Patient Booking",
           "icon": "trending-up"
         },
         {
-          "title": "Better Centre Management",
+          "title": "Diagnostic Centers Live",
           "icon": "users"
         },
         {
-          "title": "Improved Patient Experience",
+          "title": "WhatsApp Slot Alerts",
           "icon": "shield-check"
         }
       ],
@@ -245,28 +243,27 @@
       "badge": "FEATURED PROJECT 02",
       "status": "Live Product",
       "name": "MedLearnings",
-      "tagline": "A medical education platform for healthcare professionals.",
-      "description": "Learn, train and upskill with expert-led courses, webinars and hands-on workshops in medical imaging and patient care.",
-      "image": "/images/medlearnings-mockup.png",
+      "tagline": "Clinical Video LMS & CME Certification Suite",
+      "description": "Interactive medical training portal, live webinars & automated credentials.",
+      "image": "/images/redesign/project-medlearnings-showcase.jpg",
       "liveUrl": "https://medlearnings.com",
       "caseStudyUrl": "#",
       "tags": [
-        "Online Courses",
-        "Webinars & Workshops",
-        "Certificates & Enrollment",
-        "Learning Management (LMS)"
+        "5,000+ Doctors",
+        "Live Webinars",
+        "Auto Certificates"
       ],
       "results": [
         {
-          "title": "Multiple Medical Courses",
+          "title": "Enrolled Physicians",
           "icon": "layers"
         },
         {
-          "title": "Live Webinars & Workshops",
+          "title": "Clinical Webinars",
           "icon": "users"
         },
         {
-          "title": "Certified Learning Programs",
+          "title": "Auto Certification",
           "icon": "award"
         }
       ],
@@ -478,8 +475,8 @@
   ],
   "cta": {
     "title": "Have an Idea or Project in Mind?",
-    "subtitle": "Let's discuss and turn it into a powerful digital product together.",
-    "buttonText": "Let's Talk",
+    "subtitle": "Book a free 15-minute strategy call and let's turn it into a high-converting digital product together.",
+    "buttonText": "Book a Service",
     "buttonUrl": "/contact"
   },
   "smtp": {

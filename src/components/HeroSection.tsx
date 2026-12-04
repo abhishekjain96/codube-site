@@ -2,8 +2,11 @@
 
 import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HeroLiveGraphic from "./HeroLiveGraphic";
+import { openBookingModal } from "./BookingModal";
 import {
   ArrowUpRight,
   Bot,
@@ -12,93 +15,112 @@ import {
   Sparkles,
   ChevronDown,
   MessageCircle,
-  Zap,
+  Calendar,
   ShieldCheck,
-  CheckCircle2,
+  Monitor,
+  Layers,
+  Eye,
 } from "lucide-react";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 interface HeroSectionProps {
   content?: any;
 }
 
-const typewriterPhrases = [
-  "High-Speed Web Platforms.",
-  "24/7 WhatsApp AI Agents.",
-  "Turnkey Launch in 7 Days.",
-  "Custom Enterprise Software.",
-];
-
-function useTypewriter(words: string[], typingSpeed = 45, deletingSpeed = 25, pauseDuration = 2400) {
-  const [wordIndex, setWordIndex] = useState(0);
-  const [currentText, setCurrentText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    let timer: NodeJS.Timeout;
-    const fullWord = words[wordIndex];
-
-    if (!isDeleting) {
-      if (currentText.length < fullWord.length) {
-        timer = setTimeout(() => {
-          setCurrentText(fullWord.slice(0, currentText.length + 1));
-        }, typingSpeed);
-      } else {
-        timer = setTimeout(() => {
-          setIsDeleting(true);
-        }, pauseDuration);
-      }
-    } else {
-      if (currentText.length > 0) {
-        timer = setTimeout(() => {
-          setCurrentText(fullWord.slice(0, currentText.length - 1));
-        }, deletingSpeed);
-      } else {
-        setIsDeleting(false);
-        setWordIndex((prev) => (prev + 1) % words.length);
-      }
-    }
-
-    return () => clearTimeout(timer);
-  }, [currentText, isDeleting, wordIndex, words, typingSpeed, deletingSpeed, pauseDuration]);
-
-  return currentText;
-}
+const HERO_TABS = [
+  {
+    id: "studio",
+    label: "Studio Showcase",
+    icon: Monitor,
+    badge: "PRODUCTION TELEMETRY • 99.98% UPTIME",
+    image: "/images/redesign/hero-studio-showcase.jpg",
+    alt: "Codube Custom SaaS Analytics & 24/7 WhatsApp AI Platform",
+  },
+  {
+    id: "whatsapp",
+    label: "24/7 AI Flow",
+    icon: MessageCircle,
+    badge: "META CLOUD API • < 2 SEC REPLY",
+    image: "/images/redesign/service-whatsapp-ai.jpg",
+    alt: "24/7 WhatsApp AI Receptionist Booking & CRM Pipeline",
+  },
+  {
+    id: "live",
+    label: "Live Operations UI",
+    icon: Layers,
+    badge: "INTERACTIVE ARCHITECTURE",
+  },
+] as const;
 
 export default function HeroSection({ content }: HeroSectionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const typedHeadline = useTypewriter(typewriterPhrases);
+  const showcaseRef = useRef<HTMLDivElement>(null);
+  const headlineRef = useRef<HTMLDivElement>(null);
+  const [heroView, setHeroView] = useState<"studio" | "whatsapp" | "live">("studio");
 
-  // Scroll-driven animation hooks
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end start"],
-  });
+  useEffect(() => {
+    const el = containerRef.current;
+    const card = showcaseRef.current;
+    const head = headlineRef.current;
+    if (!el || !card) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, -35]);
+    const ctx = gsap.context(() => {
+      if (head) {
+        gsap.fromTo(
+          head.querySelectorAll("[data-hero-line]"),
+          { y: 28, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            stagger: 0.1,
+            ease: "power3.out",
+            clearProps: "transform",
+          }
+        );
+      }
+
+      gsap.fromTo(
+        card,
+        { scale: 0.96, y: 12 },
+        {
+          scale: 1,
+          y: -18,
+          ease: "none",
+          scrollTrigger: {
+            trigger: el,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        }
+      );
+    }, el);
+
+    return () => ctx.revert();
+  }, []);
 
   const scrollToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
+    if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
+  const activeTab = HERO_TABS.find((t) => t.id === heroView) || HERO_TABS[0];
+
   return (
-    <div
+    <section
       ref={containerRef}
-      className="relative min-h-[92vh] sm:min-h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-white via-slate-50/80 to-slate-100/60 pt-28 sm:pt-36 pb-16 px-4"
+      className="relative w-full flex flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-white via-slate-50/90 to-white pt-28 sm:pt-36 pb-14 px-4"
     >
-      {/* 1. ELEGANT AMBIENT GRADIENT MESH & SUBTLE ARCHITECTURAL GRID */}
+      {/* Ambient Gradient Mesh & Grid */}
       <div className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-hidden">
-        {/* Top Radial Emerald Glow */}
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[700px] sm:w-[1100px] h-[550px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(16,185,129,0.14),transparent_70%)] blur-3xl" />
-
-        {/* Ambient Indigo Flare */}
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[850px] h-[400px] bg-[radial-gradient(circle,rgba(99,102,241,0.06)_0%,transparent_70%)] blur-3xl" />
-
-        {/* Subtle Architectural Grid Texture */}
+        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[700px] sm:w-[1150px] h-[540px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(16,185,129,0.17),transparent_70%)] blur-3xl" />
         <div
-          className="absolute inset-0 opacity-[0.4] pointer-events-none"
+          className="absolute inset-0 opacity-[0.38] pointer-events-none"
           style={{
             backgroundImage: `linear-gradient(#E2E8F0 1px, transparent 1px), linear-gradient(90deg, #E2E8F0 1px, transparent 1px)`,
             backgroundSize: "48px 48px",
@@ -106,145 +128,192 @@ export default function HeroSection({ content }: HeroSectionProps) {
         />
       </div>
 
-      {/* 2. FOREGROUND CONTENT (Solid 100% Opacity - Never Dims on Scroll) */}
-      <motion.div
-        style={{ y: contentY }}
-        className="relative z-10 max-w-5xl mx-auto px-2 sm:px-6 lg:px-8 text-center space-y-6 sm:space-y-8 max-w-full overflow-hidden"
-      >
-        {/* Target Audience Badge */}
-        <div className="flex justify-center w-full px-2">
-          <motion.div
-            initial={{ opacity: 0, y: -15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/95 border border-slate-200 shadow-xs select-none max-w-full"
-          >
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-            <span className="text-[10px] sm:text-xs font-mono font-bold text-slate-800 tracking-wider uppercase truncate">
-              FOR CLINICS, REAL ESTATE &amp; MODERN ENTERPRISES
-            </span>
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600 hidden sm:inline shrink-0" />
-          </motion.div>
-        </div>
-
-        {/* Outcome-Driven H1 Headline with Smooth Typewriter Effect */}
+      <div className="relative z-10 max-w-6xl mx-auto px-1 sm:px-6 lg:px-8 text-center space-y-6 w-full">
+        {/* Top Authority Pill */}
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="space-y-3"
+          transition={{ duration: 0.45 }}
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs max-w-full"
         >
-          <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-[56px] font-black tracking-tight text-slate-950 leading-[1.25] sm:leading-[1.14]">
-            <span className="block text-slate-900">Turn Visitors Into Paying Customers with</span>
-            <span className="block mt-1 sm:mt-2 h-[72px] sm:h-[84px] md:h-[96px] lg:h-[120px] flex items-center justify-center text-center max-w-full px-1 overflow-hidden">
-              <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 bg-clip-text text-transparent break-words text-center">
-                {typedHeadline}
-              </span>
-              <span className="inline-block w-[2.5px] sm:w-[3px] h-[0.85em] bg-emerald-500 ml-1 animate-pulse align-middle shrink-0" />
-            </span>
-          </h1>
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+          <span className="text-[10px] sm:text-xs font-mono font-bold text-slate-800 tracking-wider uppercase truncate">
+            48-HR LIVE STAGING • 100% GITHUB IP • 7-DAY LAUNCH
+          </span>
+          <Sparkles className="w-3.5 h-3.5 text-emerald-600 hidden sm:inline shrink-0" />
         </motion.div>
 
-        {/* High-Converting Subheadline */}
+        {/* Crisp Luxury Editorial Headline (Zero Jerky Typewriter) */}
+        <div ref={headlineRef} className="space-y-3">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-black tracking-tight text-slate-950 leading-[1.08]">
+            <span data-hero-line className="block">
+              High-Speed Websites &amp; AI Agents
+            </span>
+            <span
+              data-hero-line
+              className="block mt-1.5 bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-700 bg-clip-text text-transparent pb-1"
+            >
+              Engineered to Book Clients 24/7.
+            </span>
+          </h1>
+        </div>
+
+        {/* Minimal 1-Line Value Prop */}
         <motion.p
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="text-sm sm:text-base md:text-lg lg:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed font-normal px-2"
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed"
         >
-          Stop losing high-value leads to slow replies. We engineer conversion-focused web platforms and intelligent WhatsApp AI agents that book appointments and capture inquiries 24/7 —{" "}
-          <span className="text-slate-900 font-bold underline decoration-emerald-500 decoration-2 underline-offset-4">
-            delivered turnkey in 7 days with 100% full IP ownership.
-          </span>
+          Sub-second Next.js platforms and official WhatsApp AI receptionists —{" "}
+          <strong className="text-slate-950 underline decoration-emerald-500 decoration-2 underline-offset-4">
+            built turnkey in 7 days with Day-1 source code ownership.
+          </strong>
         </motion.p>
 
-        {/* Primary & Secondary Call to Actions */}
+        {/* Action Buttons */}
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 pt-2 w-full max-w-md sm:max-w-none mx-auto"
+          transition={{ duration: 0.5, delay: 0.22 }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-1 w-full max-w-md sm:max-w-none mx-auto"
         >
+          <button
+            type="button"
+            onClick={() => openBookingModal()}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-xs sm:text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-[0_8px_28px_rgba(16,185,129,0.38)] transition-all active:scale-95 group cursor-pointer"
+          >
+            <Calendar className="w-4 h-4 stroke-[2.5]" />
+            <span>Book a Service Now</span>
+            <ArrowUpRight className="w-4 h-4 stroke-[2.5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </button>
+
           <button
             type="button"
             onClick={() => scrollToSection("ai-simulator")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 sm:px-8 sm:py-4 rounded-full text-xs sm:text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-[0_4px_22px_rgba(16,185,129,0.35)] transition-all duration-300 active:scale-95 group cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full text-xs sm:text-sm font-semibold text-slate-900 bg-white hover:bg-slate-50 border border-slate-200 shadow-sm transition-all cursor-pointer"
           >
-            <Bot className="w-4 h-4 stroke-[2.5]" />
+            <Bot className="w-4 h-4 text-emerald-600" />
             <span>Try Interactive AI Demo</span>
-            <ArrowUpRight className="w-4 h-4 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => scrollToSection("pricing")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 sm:px-7 sm:py-4 rounded-full text-xs sm:text-sm font-semibold text-slate-800 bg-white hover:bg-slate-50 border border-slate-200 shadow-sm hover:shadow transition-all group cursor-pointer"
-          >
-            <Zap className="w-4 h-4 text-emerald-600" />
-            <span>View $999 Growth Package</span>
           </button>
         </motion.div>
 
-        {/* Business Outcome Metrics Bar */}
+        {/* Compact Visual Trust Chips */}
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="pt-2 sm:pt-3"
+          transition={{ duration: 0.5, delay: 0.28 }}
+          className="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-6 py-2.5 px-5 rounded-2xl bg-white/95 border border-slate-200/80 text-xs text-slate-800 shadow-xs"
         >
-          <div className="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-7 py-2.5 sm:py-3 px-4 sm:px-8 rounded-2xl bg-white/90 border border-slate-200/80 backdrop-blur-xl text-xs sm:text-sm text-slate-700 shadow-sm max-w-full">
-            <div className="flex items-center gap-2">
-              <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-emerald-50 flex items-center justify-center shrink-0 border border-emerald-100">
-                <TrendingUp className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-600" />
-              </div>
-              <span className="font-semibold text-slate-900 whitespace-nowrap">3x More Bookings</span>
-            </div>
+          <span className="inline-flex items-center gap-1.5 font-semibold">
+            <TrendingUp className="w-3.5 h-3.5 text-emerald-600" />
+            3x More Bookings
+          </span>
+          <span className="text-slate-300 hidden sm:inline">•</span>
+          <span className="inline-flex items-center gap-1.5 font-semibold">
+            <Eye className="w-3.5 h-3.5 text-emerald-600" />
+            48-Hr Live Staging
+          </span>
+          <span className="text-slate-300 hidden sm:inline">•</span>
+          <span className="inline-flex items-center gap-1.5 font-semibold">
+            <Clock className="w-3.5 h-3.5 text-emerald-600" />
+            7-Day Launch
+          </span>
+          <span className="text-slate-300 hidden md:inline">•</span>
+          <span className="hidden md:inline-flex items-center gap-1.5 font-semibold">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+            100% IP Ownership
+          </span>
+        </motion.div>
 
-            <span className="text-slate-300 hidden sm:inline">|</span>
-
-            <div className="flex items-center gap-2">
-              <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-emerald-50 flex items-center justify-center shrink-0 border border-emerald-100">
-                <MessageCircle className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-600" />
-              </div>
-              <span className="font-semibold text-slate-900 whitespace-nowrap">24/7 Instant WhatsApp Reply</span>
-            </div>
-
-            <span className="text-slate-300 hidden sm:inline">|</span>
-
-            <div className="flex items-center gap-2">
-              <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-emerald-50 flex items-center justify-center shrink-0 border border-emerald-100">
-                <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-600" />
-              </div>
-              <span className="font-semibold text-slate-900 whitespace-nowrap">7-Day Turnaround</span>
+        {/* GSAP Parallax Interactive Visual Showcase */}
+        <div ref={showcaseRef} className="pt-4 max-w-5xl mx-auto w-full relative z-20">
+          {/* Interactive Switcher Pills */}
+          <div className="flex justify-center mb-4">
+            <div className="inline-flex flex-wrap justify-center items-center p-1 rounded-full bg-slate-100 border border-slate-200 shadow-2xs gap-1">
+              {HERO_TABS.map((tab) => {
+                const Icon = tab.icon;
+                const active = heroView === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setHeroView(tab.id)}
+                    className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                      active
+                        ? "bg-white text-slate-950 shadow-xs"
+                        : "text-slate-600 hover:text-slate-950"
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
-        </motion.div>
 
-        {/* 3. HIGH-VISIBILITY LIVE DASHBOARD & 24/7 WHATSAPP AI GRAPHIC */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="pt-6 sm:pt-8 max-w-5xl mx-auto w-full relative z-20"
-        >
-          {/* Ambient Glow Backdrop for High Visibility & 3D Contrast */}
-          <div className="absolute -inset-2 sm:-inset-4 bg-gradient-to-r from-emerald-500/15 via-teal-500/20 to-emerald-500/15 blur-2xl sm:blur-3xl -z-10 rounded-3xl opacity-80" />
-          <HeroLiveGraphic />
-        </motion.div>
+          <div className="relative rounded-3xl overflow-hidden border border-slate-200/90 bg-white p-2 sm:p-3 shadow-[0_24px_70px_-15px_rgba(15,23,42,0.14)]">
+            <AnimatePresence mode="wait">
+              {activeTab.id === "live" ? (
+                <motion.div
+                  key="live"
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.3 }}
+                  className="rounded-2xl overflow-hidden"
+                >
+                  <HeroLiveGraphic />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key={activeTab.id}
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.3 }}
+                  className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden bg-slate-900 group"
+                >
+                  <Image
+                    src={activeTab.image}
+                    alt={activeTab.alt}
+                    fill
+                    priority
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                    sizes="(max-width: 768px) 100vw, 1050px"
+                  />
+                  <div className="absolute top-3 left-3 sm:top-5 sm:left-5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-white/15 text-[10px] sm:text-xs font-mono font-bold text-white shadow-lg">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>{activeTab.badge}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => openBookingModal()}
+                    className="hidden sm:inline-flex items-center gap-2 absolute bottom-4 right-4 px-4 py-2 rounded-full bg-white/95 hover:bg-emerald-600 text-slate-950 hover:text-white border border-slate-200 text-xs font-bold shadow-lg backdrop-blur-md transition-all cursor-pointer"
+                  >
+                    <span>Book This For Your Brand</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
 
         {/* Scroll Indicator */}
         <motion.div
           animate={{ y: [0, 6, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          className="pt-4 flex flex-col items-center justify-center gap-1.5 text-slate-400 cursor-pointer"
-          onClick={() => scrollToSection("ai-simulator")}
+          className="pt-2 flex flex-col items-center justify-center gap-1 text-slate-400 cursor-pointer"
+          onClick={() => scrollToSection("visual-showcase")}
         >
           <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-slate-500 font-semibold">
-            TRY LIVE AI DEMO BELOW
+            SCROLL TO EXPLORE
           </span>
           <ChevronDown className="w-4 h-4 text-emerald-600" />
         </motion.div>
-      </motion.div>
-    </div>
+      </div>
+    </section>
   );
 }

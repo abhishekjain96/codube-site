@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import WalkthroughModal from "./WalkthroughModal";
+import { openBookingModal } from "./BookingModal";
+import { GsapReveal, GsapParallax } from "./GsapAnimations";
 import {
   ArrowUpRight,
   Play,
@@ -12,8 +14,9 @@ import {
   ShieldCheck,
   Layers,
   Award,
-  Sparkles,
   CheckCircle,
+  Calendar,
+  Sparkles,
 } from "lucide-react";
 
 interface FeaturedProjectsProps {
@@ -26,81 +29,72 @@ export default function FeaturedProjects({ content }: FeaturedProjectsProps) {
   const defaultProjects = [
     {
       id: "scantaker",
-      number: "01",
-      badge: "FEATURED PROJECT 01",
+      badge: "01 • HEALTHCARE DIAGNOSTICS",
       title: "ScanTaker",
-      status: "Live Product",
-      tagline: "Complete diagnostic booking platform for MRI & CT scans.",
-      description:
-        "A real-world healthcare platform that simplifies MRI and CT scan booking, diagnostic center fleet management and appointment operations in Jaipur.",
-      image: "/images/scantaker-mockup.png",
+      status: "Live Production",
+      tagline: "Instant MRI & CT Scan Booking Engine",
+      image: "/images/redesign/project-scantaker-showcase.jpg",
       liveUrl: "https://scantaker.com",
-      tags: [
-        "Patient Booking Portal",
-        "Hospital Admin Panel",
-        "Diagnostic Centre Portal",
-        "Real-Time Slot Confirmation",
-        "WhatsApp Report Dispatch",
-      ],
-      resultHeader: "Platform Impact",
+      tags: ["70% Faster Booking", "15+ Scan Centers", "WhatsApp Reports"],
       results: [
-        { label: "Faster Booking Flow (70%)", icon: "trending-up" },
-        { label: "15+ Diagnostic Centers Connected", icon: "users" },
-        { label: "Sub-Second Edge Booking", icon: "shield-check" },
+        { metric: "70%", label: "Faster Patient Booking", icon: "trending-up" },
+        { metric: "15+", label: "Diagnostic Centers Live", icon: "users" },
+        { metric: "< 2s", label: "WhatsApp Slot Alerts", icon: "shield-check" },
       ],
     },
     {
       id: "medlearnings",
-      number: "02",
-      badge: "FEATURED PROJECT 02",
+      badge: "02 • MEDICAL EDTECH",
       title: "MedLearnings",
-      status: "Live Product",
-      tagline: "Medical education platform for healthcare professionals.",
-      description:
-        "Learn, train and upskill with expert-led clinical courses, live diagnostic webinars and hands-on workshops in medical imaging and patient care.",
-      image: "/images/medlearnings-mockup.png",
+      status: "Live Production",
+      tagline: "Clinical Video LMS & CME Certification Suite",
+      image: "/images/redesign/project-medlearnings-showcase.jpg",
       liveUrl: "https://medlearnings.com",
-      tags: [
-        "Interactive Video Courses",
-        "Live Medical Webinars",
-        "Automated Certificate Generation",
-        "Doctor LMS Portal",
-      ],
-      resultHeader: "Platform Impact",
+      tags: ["5,000+ Doctors", "Live Webinars", "Auto Certificates"],
       results: [
-        { label: "5,000+ Enrolled Physicians", icon: "layers" },
-        { label: "Live Webinars & Workshops", icon: "users" },
-        { label: "Certified CME Accreditations", icon: "award" },
+        { metric: "5,000+", label: "Enrolled Physicians", icon: "layers" },
+        { metric: "Live", label: "Interactive Webinars", icon: "users" },
+        { metric: "100%", label: "Auto Certification", icon: "award" },
       ],
     },
   ];
 
-  const rawProjects = content?.projects && content.projects.length > 0 ? content.projects : defaultProjects;
+  const rawProjects =
+    content?.projects && content.projects.length > 0 ? content.projects : defaultProjects;
 
   const projects = rawProjects.map((p: any, idx: number) => {
     const id = p.id || `project-${idx + 1}`;
-    const title = p.title || p.name || `Project ${idx + 1}`;
-    const badge = p.badge || `FEATURED PROJECT 0${idx + 1}`;
-    const status = p.status || "Live Product";
-    const tagline = p.tagline || "";
-    const description = p.description || "";
-    const image = p.image || "/images/scantaker-mockup.png";
-    const liveUrl = p.liveUrl || "#";
-    const tags = Array.isArray(p.tags) ? p.tags : (typeof p.tags === "string" ? p.tags.split(",").map((s: string) => s.trim()) : []);
-    
-    let resultsList: { label: string; icon: string }[] = [];
-    if (Array.isArray(p.results)) {
-      resultsList = p.results.map((r: any) => {
-        if (typeof r === "string") return { label: r, icon: "check" };
-        return { label: r.title || r.label || String(r), icon: r.icon || "check" };
-      });
-    } else {
-      resultsList = [
-        { label: "High Performance Architecture", icon: "trending-up" },
-        { label: "100% On-Time Delivery", icon: "check" },
-        { label: "Production Tested", icon: "shield-check" },
-      ];
+    const fallback =
+      defaultProjects.find((dp) => dp.id === id) || defaultProjects[idx % defaultProjects.length];
+
+    const title = p.name || p.title || fallback.title;
+    const badge = p.badge || fallback.badge;
+    const status = p.status || "Live Production";
+    const tagline = p.tagline || fallback.tagline;
+
+    // Prefer crisp bespoke showcase render if legacy mockup path was stored
+    let image = p.image || fallback.image;
+    if (image === "/images/scantaker-mockup.png") {
+      image = "/images/redesign/project-scantaker-showcase.jpg";
+    } else if (image === "/images/medlearnings-mockup.png") {
+      image = "/images/redesign/project-medlearnings-showcase.jpg";
     }
+
+    const liveUrl = p.liveUrl || fallback.liveUrl || "#";
+    const tags = Array.isArray(p.tags) ? p.tags.slice(0, 3) : fallback.tags;
+
+    const resultsList = Array.isArray(p.results)
+      ? p.results.slice(0, 3).map((r: any, rIdx: number) => {
+          const fallbackMetric = fallback.results[rIdx]?.metric || "Live";
+          const rawLabel =
+            typeof r === "string" ? r : r.label || r.title || fallback.results[rIdx]?.label;
+          return {
+            metric: r.metric || fallbackMetric,
+            label: rawLabel,
+            icon: r.icon || fallback.results[rIdx]?.icon || "check",
+          };
+        })
+      : fallback.results;
 
     return {
       id,
@@ -108,11 +102,10 @@ export default function FeaturedProjects({ content }: FeaturedProjectsProps) {
       badge,
       status,
       tagline,
-      description,
+      description: tagline,
       image,
       liveUrl,
       tags,
-      resultHeader: p.resultHeader || "Platform Impact",
       results: resultsList,
     };
   });
@@ -120,180 +113,191 @@ export default function FeaturedProjects({ content }: FeaturedProjectsProps) {
   const getResultIcon = (iconName: string) => {
     switch (iconName) {
       case "trending-up":
-        return <TrendingUp className="w-4 h-4 text-emerald-600" />;
+        return <TrendingUp className="w-4 h-4 text-emerald-400" />;
       case "users":
-        return <Users className="w-4 h-4 text-emerald-600" />;
+        return <Users className="w-4 h-4 text-emerald-400" />;
       case "shield-check":
-        return <ShieldCheck className="w-4 h-4 text-emerald-600" />;
+        return <ShieldCheck className="w-4 h-4 text-emerald-400" />;
       case "layers":
-        return <Layers className="w-4 h-4 text-emerald-600" />;
+        return <Layers className="w-4 h-4 text-emerald-400" />;
       case "award":
-        return <Award className="w-4 h-4 text-emerald-600" />;
+        return <Award className="w-4 h-4 text-emerald-400" />;
       default:
-        return <CheckCircle className="w-4 h-4 text-emerald-600" />;
+        return <CheckCircle className="w-4 h-4 text-emerald-400" />;
     }
   };
 
   return (
-    <section className="relative py-20 md:py-28 overflow-hidden bg-gradient-to-b from-white via-slate-50 to-white" id="work">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(16,185,129,0.06)_0%,transparent_70%)] blur-3xl pointer-events-none" />
-
+    <section
+      className="relative py-20 md:py-28 overflow-hidden bg-gradient-to-b from-white via-slate-50 to-white"
+      id="work"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+        {/* Crisp Visual-First Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div className="space-y-3 max-w-2xl text-left">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span className="text-xs font-mono font-bold text-emerald-700 tracking-widest uppercase">
-                FEATURED WORK
+                LIVE FLAGSHIP BUILDS
               </span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight">
-              Real Products.{" "}
+              Visual Proof.{" "}
               <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
-                Real Business Impact.
+                Production Revenue Engines.
               </span>
             </h2>
           </div>
 
-          <p className="text-sm sm:text-base text-slate-600 max-w-md text-left md:text-right">
-            A look at the digital platforms and clinical systems we&apos;ve engineered and are actively scaling in live production.
+          <p className="text-sm sm:text-base text-slate-600 max-w-sm text-left md:text-right font-medium">
+            See real systems running in production — built for speed, automated bookings, and zero friction.
           </p>
         </div>
 
-        {/* Projects Cards List */}
-        <div className="space-y-12">
-          {projects.map((proj: any) => (
-            <div
-              key={proj.id}
-              className="relative rounded-3xl bg-white border border-slate-200/90 hover:border-emerald-500/40 transition-all duration-300 overflow-hidden shadow-[0_4px_30px_rgba(15,23,42,0.04)] hover:shadow-[0_15px_45px_rgba(15,23,42,0.08)] p-6 sm:p-8 lg:p-10"
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-8">
-                {/* Left: Project Details */}
-                <div className="lg:col-span-6 space-y-5 text-left">
-                  {/* Top Badge & Status */}
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-xs font-mono font-bold tracking-wider text-emerald-700">
-                      {proj.badge}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-700">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-                      {proj.status}
-                    </span>
-                  </div>
+        {/* Alternating Obsidian-Emerald Gradient Showcase Cards */}
+        <div className="space-y-10">
+          {projects.map((proj: any, idx: number) => {
+            const visualFirst = idx % 2 === 1;
 
-                  {/* Title */}
-                  <Link href={`/work/${proj.id}`} className="block group/title">
-                    <h3 className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight group-hover/title:text-emerald-600 transition-colors">
-                      {proj.title}
-                    </h3>
-                  </Link>
-
-                  {/* Tagline */}
-                  {proj.tagline && (
-                    <p className="text-base font-semibold text-slate-800">
-                      {proj.tagline}
-                    </p>
-                  )}
-
-                  {/* Description */}
-                  <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                    {proj.description}
-                  </p>
-
-                  {/* Feature Tags */}
-                  {proj.tags && proj.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-2 pt-1">
-                      {proj.tags.map((tag: string) => (
-                        <span
-                          key={tag}
-                          className="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  {/* Action Buttons */}
-                  <div className="flex flex-wrap items-center gap-3 pt-3">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedWalkthrough(proj)}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-slate-950 text-white hover:bg-emerald-600 shadow-sm transition-all group cursor-pointer"
-                    >
-                      <Play className="w-4 h-4 fill-current text-white" />
-                      <span>Watch 60s Live Walkthrough</span>
-                    </button>
-
-                    {proj.liveUrl && proj.liveUrl !== "#" && (
-                      <a
-                        href={proj.liveUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-semibold text-slate-800 bg-white hover:bg-slate-50 border border-slate-200 shadow-2xs transition-all group"
-                      >
-                        <span>Visit Live Product</span>
-                        <ArrowUpRight className="w-4 h-4 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-
-                {/* Right: Mockup Image */}
-                <div className="lg:col-span-6 relative flex items-center justify-center">
+            return (
+              <GsapReveal key={proj.id} delay={idx * 0.08}>
+                <motion.div
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.25 }}
+                  className="relative rounded-[28px] sm:rounded-[36px] bg-gradient-to-br from-slate-950 via-[#06221c] to-slate-900 border border-emerald-500/25 hover:border-emerald-400/55 transition-all duration-300 overflow-clip shadow-2xl p-5 sm:p-8 lg:p-10 text-white"
+                >
+                  {/* Radial Ambient Accent */}
                   <div
-                    onClick={() => setSelectedWalkthrough(proj)}
-                    className="relative z-10 w-full block group cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 p-2 hover:border-emerald-500 shadow-sm transition-all duration-300"
-                  >
-                    <Image
-                      src={proj.image}
-                      alt={`${proj.title} Mockup`}
-                      width={640}
-                      height={440}
-                      unoptimized
-                      className="w-full h-auto object-cover rounded-xl transition-transform duration-500 group-hover:scale-[1.02]"
-                    />
+                    className="absolute inset-0 pointer-events-none opacity-45"
+                    style={{
+                      background: visualFirst
+                        ? "radial-gradient(circle at 20% 35%, rgba(16,185,129,0.22), transparent 55%)"
+                        : "radial-gradient(circle at 80% 35%, rgba(16,185,129,0.22), transparent 55%)",
+                    }}
+                  />
 
-                    {/* Floating Video Demo Overlay Pill */}
-                    <div className="absolute inset-0 bg-slate-950/20 group-hover:bg-slate-950/35 transition-colors flex items-center justify-center">
-                      <div className="px-4 py-2.5 rounded-full bg-white/95 border border-slate-200 backdrop-blur-xl flex items-center gap-2 text-xs font-bold text-slate-900 shadow-lg transform group-hover:scale-105 transition-transform">
-                        <span className="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center">
-                          <Play className="w-3 h-3 fill-current ml-0.5" />
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+                    {/* BIG VISUAL SHOWCASE STAGE (7 Columns — Unobstructed Product Render) */}
+                    <div
+                      className={`lg:col-span-7 ${
+                        visualFirst ? "lg:order-1" : "lg:order-2"
+                      }`}
+                    >
+                      <div
+                        onClick={() => setSelectedWalkthrough(proj)}
+                        className="relative group cursor-pointer rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 bg-slate-950 shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+                      >
+                        <GsapParallax speed={10}>
+                          <div className="aspect-[16/10] w-full overflow-hidden">
+                            <img
+                              src={proj.image}
+                              alt={`${proj.title} Interactive Platform Showcase`}
+                              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                              loading="lazy"
+                            />
+                          </div>
+                        </GsapParallax>
+
+                        {/* Top-Left Live Tag */}
+                        <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-emerald-400/40 text-[11px] font-mono font-bold text-emerald-300 flex items-center gap-1.5">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                          <span>{proj.status}</span>
+                        </div>
+
+                        {/* Clean Corner Play CTA Pill (Leaves Center Screen 100% Clear!) */}
+                        <div className="absolute bottom-3.5 right-3.5 px-4 py-2 rounded-full bg-white/95 text-slate-950 border border-white/40 backdrop-blur-md flex items-center gap-2 text-xs font-bold shadow-xl group-hover:bg-emerald-400 transition-colors">
+                          <span className="w-5 h-5 rounded-full bg-slate-950 text-white flex items-center justify-center">
+                            <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
+                          </span>
+                          <span>60s Walkthrough</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* MINIMAL HIGH-IMPACT VALUE COLUMN (5 Columns) */}
+                    <div
+                      className={`lg:col-span-5 space-y-6 text-left ${
+                        visualFirst ? "lg:order-2" : "lg:order-1"
+                      }`}
+                    >
+                      <div className="space-y-3">
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold tracking-widest text-emerald-400 uppercase">
+                          <Sparkles className="w-3.5 h-3.5" />
+                          <span>{proj.badge}</span>
                         </span>
-                        <span>Watch 60s Live Demo</span>
+
+                        <Link href={`/work/${proj.id}`} className="block group/title">
+                          <h3 className="text-3xl sm:text-5xl font-black text-white tracking-tight group-hover/title:text-emerald-400 transition-colors">
+                            {proj.title}
+                          </h3>
+                        </Link>
+
+                        <p className="text-base sm:text-lg font-medium text-slate-200 leading-snug">
+                          {proj.tagline}
+                        </p>
+                      </div>
+
+                      {/* 3 Crisp Bold Metric Tiles (Replaces Paragraphs!) */}
+                      <div className="grid grid-cols-3 gap-2.5">
+                        {proj.results.map((res: any, rIdx: number) => (
+                          <div
+                            key={rIdx}
+                            className="p-3 sm:p-3.5 rounded-2xl bg-white/[0.05] border border-white/10 hover:border-emerald-400/40 transition-colors"
+                          >
+                            <div className="flex items-center justify-between mb-1.5">
+                              {getResultIcon(res.icon)}
+                            </div>
+                            <div className="text-lg sm:text-2xl font-black text-emerald-400 font-mono leading-none">
+                              {res.metric}
+                            </div>
+                            <div className="text-[10px] sm:text-[11px] font-medium text-slate-300 mt-1.5 leading-tight">
+                              {res.label}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Action Buttons */}
+                      <div className="flex flex-wrap items-center gap-3 pt-1">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            openBookingModal(
+                              "Custom SaaS, ERP & CRM Architecture",
+                              `Interested in building a custom platform like ${proj.title}.`
+                            )
+                          }
+                          className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-lg shadow-emerald-500/20 transition-all active:scale-95 cursor-pointer"
+                        >
+                          <Calendar className="w-4 h-4" />
+                          <span>Book Similar System</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => setSelectedWalkthrough(proj)}
+                          className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-xs sm:text-sm font-bold bg-white/10 text-white hover:bg-white/20 border border-white/15 transition-all cursor-pointer"
+                        >
+                          <Play className="w-3.5 h-3.5 fill-current" />
+                          <span>Demo</span>
+                        </button>
+
+                        <Link
+                          href={`/work/${proj.id}`}
+                          className="inline-flex items-center gap-1 px-3 py-3 text-xs sm:text-sm font-semibold text-emerald-300 hover:text-emerald-200 transition-colors"
+                        >
+                          <span>Case Study</span>
+                          <ArrowUpRight className="w-4 h-4" />
+                        </Link>
                       </div>
                     </div>
                   </div>
-                </div>
-              </div>
-
-              {/* Bottom Result Bar */}
-              {proj.results && proj.results.length > 0 && (
-                <div className="pt-5 border-t border-slate-100 flex flex-col md:flex-row items-center gap-4 justify-between bg-slate-50 -mx-6 -mb-6 sm:-mx-8 sm:-mb-8 lg:-mx-10 lg:-mb-10 p-5 sm:px-8 rounded-b-3xl">
-                  <div className="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wider shrink-0">
-                    {proj.resultHeader}
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full md:w-auto flex-1 md:justify-end">
-                    {proj.results.map((res: any, rIdx: number) => (
-                      <div
-                        key={rIdx}
-                        className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 shadow-2xs"
-                      >
-                        {getResultIcon(res.icon)}
-                        <span className="text-xs font-semibold text-slate-800">
-                          {res.label}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          ))}
+                </motion.div>
+              </GsapReveal>
+            );
+          })}
         </div>
       </div>
 

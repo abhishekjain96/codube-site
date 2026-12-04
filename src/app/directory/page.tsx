@@ -2,7 +2,9 @@ import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
 import DirectoryClient from "./DirectoryClient";
-import { Sparkles, ChevronRight, Layers } from "lucide-react";
+import BookServiceButton from "@/components/BookServiceButton";
+import { GsapReveal } from "@/components/GsapAnimations";
+import { ChevronRight, Layers } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Master HTML Directory & Services Index (1,840+ Pages) | Codube",
@@ -16,13 +18,13 @@ export const metadata: Metadata = {
     "codube master directory",
   ],
   alternates: {
-    canonical: "https://codube.com/directory",
+    canonical: "https://www.codube.com/directory",
   },
   openGraph: {
     title: "Master HTML Directory & Services Index | Codube",
     description:
       "Crawlable Master HTML Sitemap Directory for Codube. Browse all 1,840+ software development services, city hubs, and free AI tools.",
-    url: "https://codube.com/directory",
+    url: "https://www.codube.com/directory",
     siteName: "Codube",
     images: [
       {
@@ -50,11 +52,11 @@ export default function DirectoryPage() {
     name: "Codube Master HTML Sitemap & Services Directory",
     description:
       "Complete 2-level crawlable index of 1,840+ software development services, local technology corridors, and free AI developer utilities.",
-    url: "https://codube.com/directory",
+    url: "https://www.codube.com/directory",
     publisher: {
       "@type": "Organization",
       name: "Codube",
-      url: "https://codube.com",
+      url: "https://www.codube.com",
     },
   };
 
@@ -84,23 +86,40 @@ export default function DirectoryPage() {
           </nav>
 
           {/* Header */}
-          <header className="max-w-3xl space-y-4 mb-10">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-mono font-bold tracking-widest uppercase shadow-sm">
-              <Layers className="w-3.5 h-3.5 text-emerald-600" />
-              <span>MASTER 2-LEVEL CRAWLABLE SITEMAP DIRECTORY</span>
-            </div>
+          <GsapReveal>
+            <header className="max-w-4xl space-y-5 mb-12">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-mono font-bold tracking-widest uppercase shadow-sm">
+                <Layers className="w-3.5 h-3.5 text-emerald-600" />
+                <span>MASTER 2-LEVEL CRAWLABLE SITEMAP DIRECTORY</span>
+              </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-950 tracking-tight leading-[1.12]">
-              Services, Locations &amp;{" "}
-              <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
-                AI Tools Directory
-              </span>
-            </h1>
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-950 tracking-tight leading-[1.12]">
+                Services, Locations &amp;{" "}
+                <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
+                  AI Tools Directory
+                </span>
+              </h1>
 
-            <p className="text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed">
-              Explore Codube&apos;s comprehensive network of high-speed website engineering, 24/7 WhatsApp AI automation services, and free developer utilities across Jaipur, India, the UAE, and global technology hubs.
-            </p>
-          </header>
+              <p className="text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed max-w-3xl">
+                Explore Codube&apos;s comprehensive network of high-speed website engineering, 24/7 WhatsApp AI automation services, and free developer utilities across Jaipur, India, the UAE, and global technology hubs.
+              </p>
+
+              <div className="pt-1 flex flex-wrap items-center gap-3">
+                <BookServiceButton
+                  service="Custom Platform & AI Automation"
+                  contextNote="From Master Directory Page"
+                  label="Book Any Service Now"
+                  className="px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-md transition-all active:scale-95 inline-flex items-center gap-2"
+                />
+                <Link
+                  href="/tools"
+                  className="px-5 py-3 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-800 border border-slate-200 hover:bg-slate-50 shadow-2xs transition-all"
+                >
+                  Open 40+ Free AI Tools →
+                </Link>
+              </div>
+            </header>
+          </GsapReveal>
 
           {/* Interactive Client Component */}
           <DirectoryClient />
