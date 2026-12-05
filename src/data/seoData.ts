@@ -41,6 +41,7 @@ export interface GeneratedSeoPage {
   showWhatsAppSimulator: boolean;
   featureImage: string;
   featureImageAlt: string;
+  indexable: boolean;
 }
 
 export const SEO_SERVICES: SeoService[] = [
@@ -1692,7 +1693,7 @@ function getKeywordCluster(
       `Sub-420ms query resolution & zero data retention`,
     ];
 
-    const title = `${primaryKeyword} | Codube`;
+    const title = `${primaryKeyword} — 7-Day Launch & 100% Code Ownership | Codube`;
     const h1 = primaryKeyword;
     const metaDescription = `Looking for ${primaryKeyword}? Codube engineers 24/7 WhatsApp AI receptionists, automated CRM sync, and custom RAG chatbots. Turnkey in 7 days with 100% IP ownership. Book a free strategy call.`;
     const subheadline = `Automate customer inquiries, appointment bookings, and sales pipelines in ${city} with intelligent WhatsApp AI agents and automated CRM workflows that work 24/7.`;
@@ -1768,7 +1769,7 @@ function getKeywordCluster(
       `High-concurrency PostgreSQL & enterprise security`,
     ];
 
-    const title = `${primaryKeyword} | Codube`;
+    const title = `${primaryKeyword} — 7-Day Launch & 100% Code Ownership | Codube`;
     const h1 = primaryKeyword;
     const metaDescription = `Looking for ${primaryKeyword}? Codube engineers high-concurrency custom ERPs, diagnostic lab portals, and business software with 100% source code ownership. Book a free strategy call.`;
     const subheadline = `We engineer high-performance, high-concurrency custom software, clinic management suites, and automated ERP engines for businesses across ${city} (${hub}). Delivered turnkey in 7 days.`;
@@ -1845,7 +1846,7 @@ function getKeywordCluster(
       `99+ Core Web Vitals speed & edge caching`,
     ];
 
-    const title = `${primaryKeyword} | Codube`;
+    const title = `${primaryKeyword} — 7-Day Launch & 100% Code Ownership | Codube`;
     const h1 = primaryKeyword;
     const metaDescription = `Looking for ${primaryKeyword}? Codube designs sub-second Next.js websites with integrated 24/7 WhatsApp lead capture bots. Turnkey launch in 7 days with 100% code ownership. Book a free strategy call.`;
     const subheadline = `Stop losing high-value clients to slow websites. We engineer ultra-fast Next.js 14 web platforms with built-in 24/7 WhatsApp AI receptionist bots for businesses in ${city} (${hub}).`;
@@ -1912,7 +1913,7 @@ function getKeywordCluster(
       `Offline-first SQLite & Cloud Sync architecture`,
     ];
 
-    const title = `${primaryKeyword} | Codube`;
+    const title = `${primaryKeyword} — 7-Day Launch & 100% Code Ownership | Codube`;
     const h1 = primaryKeyword;
     const metaDescription = `Looking for ${primaryKeyword}? Codube builds patient booking apps, multi-branch clinic systems, and offline-first React mobile apps. 100% source code ownership. Book a free strategy call.`;
     const subheadline = `We engineer high-performance mobile apps with offline-first local caching, seamless cross-platform React Native codebases, and instant push notifications for businesses in ${city} (${hub}).`;
@@ -1982,7 +1983,7 @@ function getKeywordCluster(
       `100% source code ownership with zero monthly retainers`,
     ];
 
-    const title = `${primaryKeyword} | Codube`;
+    const title = `${primaryKeyword} — 7-Day Launch & 100% Code Ownership | Codube`;
     const h1 = primaryKeyword;
     const metaDescription = `Looking for ${primaryKeyword}? Codube engineers high-speed clinic websites, live token queues, and 24/7 WhatsApp booking bots. 100% IP ownership. Book a free strategy call.`;
     const subheadline = `Convert patient inquiries into confirmed consultations with 24/7 WhatsApp appointment bots, live token queues, and ABDM-compliant clinic software in ${city} (${hub}).`;
@@ -2045,7 +2046,7 @@ function getKeywordCluster(
     `100% full source code & GitHub IP ownership`,
     `24/7 WhatsApp lead capture & automated CRM sync`,
   ];
-  const title = `${service.name} in ${city} | Best Rated Agency | Codube`;
+  const title = `${service.name} in ${city} — 7-Day Launch & 100% Code Ownership | Codube`;
   const h1 = `${service.name} in ${city}`;
   const metaDescription = `Looking for ${service.name.toLowerCase()} in ${city}? Codube builds sub-second digital systems and 24/7 WhatsApp AI bots delivered in ${service.deliveryDays}. Book a free strategy call. 100% IP Ownership.`;
   const subheadline = `We help businesses in ${city} (${hub}) grow faster with high-converting digital products and 24/7 WhatsApp AI automation delivered in ${service.deliveryDays}.`;
@@ -2099,6 +2100,79 @@ function getKeywordCluster(
   };
 }
 
+export const INDEXED_LOCATION_IDS = new Set<string>([
+  "global",
+  // Jaipur Primary Market (10)
+  "jaipur",
+  "tonk-road-jaipur",
+  "vaishali-nagar-jaipur",
+  "malviya-nagar-jaipur",
+  "mansarovar-jaipur",
+  "sitapura-jaipur",
+  "c-scheme-jaipur",
+  "jagatpura-jaipur",
+  "raja-park-jaipur",
+  "vidhyadhar-nagar-jaipur",
+  // India Primary Markets (10)
+  "delhi-ncr",
+  "gurgaon",
+  "noida",
+  "mumbai",
+  "bangalore",
+  "pune",
+  "chennai",
+  "hyderabad",
+  "ahmedabad",
+  "kolkata",
+  // UAE Primary Markets (5)
+  "dubai",
+  "dubai-marina",
+  "dubai-healthcare-city",
+  "abu-dhabi",
+  "sharjah",
+  // High-Performing International Cities (21)
+  "toronto",
+  "austin",
+  "sydney",
+  "melbourne",
+  "brisbane",
+  "los-angeles",
+  "new-york",
+  "san-francisco",
+  "atlanta",
+  "denver",
+  "manchester",
+  "london",
+  "seattle",
+  "boston",
+  "houston",
+  "chicago",
+  "dallas",
+  "miami",
+  "vancouver",
+  "singapore",
+  "birmingham",
+]);
+
+export function isLocationIndexable(locationId: string): boolean {
+  return INDEXED_LOCATION_IDS.has(locationId);
+}
+
+export function isSlugIndexable(slug: string): boolean {
+  if (slug.includes("-in-")) {
+    const parts = slug.split("-in-");
+    if (parts.length !== 2) return false;
+    const [rawServiceId, locationId] = parts;
+    const resolvedServiceId = SERVICE_ALIASES[rawServiceId] || rawServiceId;
+    const service = SEO_SERVICES.find((s) => s.id === resolvedServiceId);
+    const location = SEO_LOCATIONS.find((l) => l.id === locationId);
+    return Boolean(service && location && isLocationIndexable(location.id));
+  }
+
+  const resolvedServiceId = SERVICE_ALIASES[slug] || slug;
+  return SEO_SERVICES.some((s) => s.id === resolvedServiceId);
+}
+
 export function buildSeoSlug(serviceId: string, locationId: string): string {
   return `${serviceId}-in-${locationId}`;
 }
@@ -2108,6 +2182,18 @@ export function getAllSeoSlugs(): string[] {
   for (const s of SEO_SERVICES) {
     for (const l of SEO_LOCATIONS) {
       slugs.push(buildSeoSlug(s.id, l.id));
+    }
+  }
+  return slugs;
+}
+
+export function getIndexableSeoSlugs(): string[] {
+  const slugs: string[] = [];
+  for (const s of SEO_SERVICES) {
+    for (const l of SEO_LOCATIONS) {
+      if (isLocationIndexable(l.id)) {
+        slugs.push(buildSeoSlug(s.id, l.id));
+      }
     }
   }
   return slugs;
@@ -2146,6 +2232,7 @@ export function getSeoPageData(slug: string): GeneratedSeoPage | null {
       showWhatsAppSimulator: cluster.showWhatsAppSimulator,
       featureImage: cluster.featureImage,
       featureImageAlt: cluster.featureImageAlt,
+      indexable: isLocationIndexable(location.id),
     };
   }
 
@@ -2162,7 +2249,7 @@ export function getSeoPageData(slug: string): GeneratedSeoPage | null {
 
   const cluster = getKeywordCluster(service, location, displayPrice);
 
-  const title = `${service.name} | Modern Software & AI Engineering Studio | Codube`;
+  const title = `${service.name} — 7-Day Launch & 100% Code Ownership | Codube`;
   const metaDescription = `${service.headline}. ${service.subheadline} Book a free strategy call. 100% Full Source Code & GitHub Ownership.`;
   const h1 = service.name;
   const subheadline = service.subheadline;
@@ -2193,6 +2280,7 @@ export function getSeoPageData(slug: string): GeneratedSeoPage | null {
     showWhatsAppSimulator: cluster.showWhatsAppSimulator,
     featureImage: cluster.featureImage,
     featureImageAlt: cluster.featureImageAlt,
+    indexable: true,
   };
 }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -155,10 +156,14 @@ export function PulseFitHero({
               >
                 <div className="flex flex-row -space-x-2">
                   {socialProof.avatars.map((avatar, index) => (
-                    <img
+                    <Image
                       key={index}
                       src={avatar}
                       alt={`Leader ${index + 1}`}
+                      width={28}
+                      height={28}
+                      sizes="28px"
+                      quality={80}
                       className="rounded-full border-2 border-white w-7 h-7 object-cover shadow-2xs"
                     />
                   ))}
@@ -288,10 +293,13 @@ export function PulseFitHero({
                 className="flex-shrink-0 cursor-pointer relative overflow-hidden rounded-3xl w-[320px] sm:w-[360px] h-[440px] bg-white border border-slate-200/80 shadow-md group"
               >
                 {/* Background Image */}
-                <img
+                <Image
                   src={program.image}
                   alt={program.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  fill
+                  sizes="(max-width: 640px) 320px, 360px"
+                  quality={82}
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
 
                 {/* Dark Gradient Overlay for Contrast */}

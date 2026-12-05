@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Use 40 free production-grade utilities built by Codube: AI GEO checker, llms.txt generator, Schema.org builder, WhatsApp flow scripts, and Next.js ROI calculators.",
   alternates: {
-    canonical: "https://www.codube.com/tools",
+    canonical: "https://codube.com/tools",
   },
 };
 

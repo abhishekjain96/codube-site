@@ -22,17 +22,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const tool = getToolBySlug(params.toolSlug);
   if (!tool) return {};
 
-  const canonicalUrl = `https://www.codube.com/tools/${tool.id}`;
+  const canonicalUrl = `https://codube.com/tools/${tool.id}`;
+  const ctrTitle = `${tool.name} — Free Online Tool (No Login Required) | Codube`;
 
   return {
-    title: tool.metaTitle,
+    title: { absolute: ctrTitle },
     description: tool.metaDescription,
     keywords: tool.keywords,
     alternates: {
       canonical: canonicalUrl,
     },
+    robots: {
+      index: true,
+      follow: true,
+    },
     openGraph: {
-      title: tool.metaTitle,
+      title: ctrTitle,
       description: tool.metaDescription,
       url: canonicalUrl,
       siteName: "Codube",
@@ -48,7 +53,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: "summary_large_image",
-      title: tool.metaTitle,
+      title: ctrTitle,
       description: tool.metaDescription,
       images: ["/images/hero-laptop.png"],
     },
@@ -64,30 +69,66 @@ export default function DynamicToolPage({ params }: PageProps) {
 
   // Related tools from same or different categories
   const otherTools = FREE_TOOLS.filter((t) => t.id !== tool.id).slice(0, 4);
+  const canonicalUrl = `https://codube.com/tools/${tool.id}`;
 
-  // JSON-LD structured data for WebApplication
+  const toolFaqs = [
+    {
+      question: `Is the ${tool.name} completely free with no login required?`,
+      answer: `Yes. ${tool.name} runs directly in your browser with zero login, zero credit card, and zero usage limits.`,
+    },
+    {
+      question: `What does ${tool.shortName} help you accomplish?`,
+      answer: `${tool.description} ${tool.educationalContent.paragraphs[0] || ""}`.trim(),
+    },
+    {
+      question: `What best practices should I follow when using ${tool.shortName}?`,
+      answer: tool.educationalContent.tips.join(" "),
+    },
+    {
+      question: `Can Codube automate or build a custom Next.js workflow like ${tool.shortName} for my business?`,
+      answer: `Yes. Codube engineers sub-second Next.js web apps, custom SaaS tools, and 24/7 WhatsApp AI Agents delivered turnkey in 7 days with 100% source code ownership.`,
+    },
+  ];
+
+  // JSON-LD structured data for SoftwareApplication + FAQPage
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: tool.name,
-    description: tool.metaDescription,
-    url: `https://www.codube.com/tools/${tool.id}`,
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "All",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
-    creator: {
-      "@type": "Organization",
-      name: "Codube",
-      url: "https://www.codube.com",
-      founder: {
-        "@type": "Person",
-        name: "Abhishek Jain",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        name: tool.name,
+        description: tool.metaDescription,
+        url: canonicalUrl,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Any",
+        isAccessibleForFree: true,
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
+        creator: {
+          "@type": "Organization",
+          name: "Codube",
+          url: "https://codube.com",
+          founder: {
+            "@type": "Person",
+            name: "Abhishek Jain",
+          },
+        },
       },
-    },
+      {
+        "@type": "FAQPage",
+        mainEntity: toolFaqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
   };
 
   return (
@@ -139,6 +180,20 @@ export default function DynamicToolPage({ params }: PageProps) {
             </p>
           </header>
 
+          {/* Sticky / Inline Conversion Banner */}
+          <div className="sticky top-20 z-20 mb-8 rounded-2xl border border-emerald-200 bg-white/95 backdrop-blur-md px-4 sm:px-6 py-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-xs sm:text-sm font-medium text-slate-800 leading-snug">
+              <span className="font-bold text-slate-950">Building a SaaS or business website?</span>{" "}
+              Get a sub-second Next.js app + 24/7 WhatsApp AI Agent in 7 days.
+            </p>
+            <BookServiceButton
+              service={`Custom Build & AI Agent (${tool.shortName})`}
+              contextNote={`Sticky Banner on Free Tool: ${tool.name}`}
+              label="Book Free Strategy Call"
+              className="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs transition-all active:scale-95 group cursor-pointer"
+            />
+          </div>
+
           {/* Interactive Client Component for Form & Output */}
           <ToolRunnerClient tool={tool} />
 
@@ -170,6 +225,27 @@ export default function DynamicToolPage({ params }: PageProps) {
                   </li>
                 ))}
               </ul>
+            </div>
+
+            <div className="space-y-4 pt-4">
+              <h3 className="text-lg font-black text-slate-950">
+                Frequently Asked Questions
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {toolFaqs.map((faq, idx) => (
+                  <div
+                    key={idx}
+                    className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-2"
+                  >
+                    <h4 className="text-sm font-bold text-slate-900 leading-snug">
+                      {faq.question}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      {faq.answer}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </section>
 

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description:
     "How Codube engineered ScanTaker, a complete MRI & CT scan diagnostic booking platform for healthcare patients and imaging centers in Jaipur.",
   alternates: {
-    canonical: "https://www.codube.com/work/scantaker",
+    canonical: "https://codube.com/work/scantaker",
   },
 };
 
@@ -257,13 +257,13 @@ export default function ScanTakerDetailPage() {
           </div>
         </div>
 
-        {/* Client Quote */}
+        {/* In-House Engineering Ownership Note */}
         <div className="p-8 rounded-3xl bg-slate-950 text-white border border-slate-800 border-l-8 border-l-emerald-500 space-y-4 mb-12 text-left shadow-lg">
-          <p className="text-base sm:text-lg text-slate-200 italic leading-relaxed">
-            &ldquo;Codube completely transformed our diagnostic booking system. Turnaround time dropped by 70%, and our Jaipur MRI &amp; CT scan centers are running at peak appointment efficiency. Abhishek Jain and his team are true craftsmen.&rdquo;
+          <p className="text-base sm:text-lg text-slate-200 leading-relaxed">
+            ScanTaker is a flagship in-house healthcare diagnostics platform engineered, operated, and continuously scaled by Codube — reducing diagnostic booking turnaround by 70% across 15+ MRI &amp; CT imaging centers with sub-2-second WhatsApp slot notifications.
           </p>
           <div className="text-xs font-bold text-emerald-400">
-            — Dr. Vikram Singhania, Director, ScanTaker Network
+            — Flagship In-House Platform Engineered by Codube (<a href="https://scantaker.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-300">scantaker.com</a>)
           </div>
         </div>
       </div>

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description:
     "A transparent, agile software engineering process that turns your idea into a live, conversion-engineered digital product with 100% source code ownership.",
   alternates: {
-    canonical: "https://www.codube.com/process",
+    canonical: "https://codube.com/process",
   },
 };
 

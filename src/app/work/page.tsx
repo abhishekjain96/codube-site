@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description:
     "Explore our featured production platforms including ScanTaker (diagnostic booking platform) and MedLearnings (medical education LMS). Real products engineered for scale.",
   alternates: {
-    canonical: "https://www.codube.com/work",
+    canonical: "https://codube.com/work",
   },
 };
 

@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     "codube master directory",
   ],
   alternates: {
-    canonical: "https://www.codube.com/directory",
+    canonical: "https://codube.com/directory",
   },
   openGraph: {
     title: "Master HTML Directory & Services Index | Codube",
     description:
       "Crawlable Master HTML Sitemap Directory for Codube. Browse all 1,840+ software development services, city hubs, and free AI tools.",
-    url: "https://www.codube.com/directory",
+    url: "https://codube.com/directory",
     siteName: "Codube",
     images: [
       {
@@ -52,11 +52,11 @@ export default function DirectoryPage() {
     name: "Codube Master HTML Sitemap & Services Directory",
     description:
       "Complete 2-level crawlable index of 1,840+ software development services, local technology corridors, and free AI developer utilities.",
-    url: "https://www.codube.com/directory",
+    url: "https://codube.com/directory",
     publisher: {
       "@type": "Organization",
       name: "Codube",
-      url: "https://www.codube.com",
+      url: "https://codube.com",
     },
   };
 

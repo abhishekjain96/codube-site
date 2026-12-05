@@ -1,5 +1,6 @@
 // app/services/[slug]/page.tsx
 import React from "react";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -42,7 +43,7 @@ import {
   Lock,
 } from "lucide-react";
 
-const BASE = "https://www.codube.com";
+const BASE = "https://codube.com";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -82,10 +83,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     keywords: data.targetKeywords,
     alternates: { canonical: url },
     robots: {
-      index: true,
+      index: data.indexable,
       follow: true,
       googleBot: {
-        index: true,
+        index: data.indexable,
         follow: true,
         "max-image-preview": "large",
         "max-snippet": -1,
@@ -147,6 +148,22 @@ export default async function SeoServiceLocationPage({ params }: PageProps) {
         ],
       },
       {
+        "@type": "ProfessionalService",
+        "@id": `${pageUrl}#professional-service`,
+        name: `Codube — ${data.primaryKeyword}`,
+        description: data.metaDescription,
+        url: pageUrl,
+        image: `${BASE}${data.featureImage}`,
+        telephone: "+919672660338",
+        priceRange: "$$",
+        founder: {
+          "@type": "Person",
+          name: "Abhishek Jain",
+          jobTitle: "Founder & Lead Software Architect",
+        },
+        areaServed: { "@type": "City", name: location.city },
+      },
+      {
         "@type": "Service",
         "@id": `${pageUrl}#service`,
         name: data.primaryKeyword,
@@ -154,8 +171,8 @@ export default async function SeoServiceLocationPage({ params }: PageProps) {
         description: data.metaDescription,
         url: pageUrl,
         provider: {
-          "@type": "Organization",
-          "@id": `${BASE}/#organization`,
+          "@type": "ProfessionalService",
+          "@id": `${pageUrl}#professional-service`,
           name: "Codube",
           url: BASE,
           logo: `${BASE}/icon.png`,
@@ -338,12 +355,15 @@ export default async function SeoServiceLocationPage({ params }: PageProps) {
                   <div className="space-y-3.5">
                     {/* Primary Visual Frame */}
                     <div className="relative rounded-3xl overflow-hidden bg-slate-950 border border-slate-800 shadow-2xl group">
-                      <div className="aspect-[16/10] w-full overflow-hidden">
-                        <img
+                      <div className="relative aspect-[16/10] w-full overflow-hidden">
+                        <Image
                           src={data.featureImage}
                           alt={data.featureImageAlt}
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                          loading="eager"
+                          fill
+                          priority
+                          sizes="(max-width: 1024px) 100vw, 580px"
+                          quality={82}
+                          className="object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                       </div>
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent pointer-events-none" />
@@ -373,12 +393,14 @@ export default async function SeoServiceLocationPage({ params }: PageProps) {
                     {/* Dual Mini Visual Bento Cards */}
                     <div className="grid grid-cols-2 gap-3.5">
                       <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm group">
-                        <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
-                          <img
+                        <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                          <Image
                             src="/images/redesign/bento-mobile-responsive.jpg"
                             alt={`Responsive mobile and desktop UI engineering in ${location.city}`}
-                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            loading="lazy"
+                            fill
+                            sizes="(max-width: 1024px) 50vw, 290px"
+                            quality={80}
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
                           />
                         </div>
                         <div className="p-2.5 sm:p-3 flex items-center justify-between gap-2 bg-white">
@@ -390,12 +412,14 @@ export default async function SeoServiceLocationPage({ params }: PageProps) {
                       </div>
 
                       <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-950 shadow-sm group">
-                        <div className="aspect-[16/10] w-full overflow-hidden bg-slate-900">
-                          <img
+                        <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
+                          <Image
                             src="/images/redesign/bento-speed-vitals.jpg"
                             alt="Sub-second website performance and Core Web Vitals telemetry"
-                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            loading="lazy"
+                            fill
+                            sizes="(max-width: 1024px) 50vw, 290px"
+                            quality={80}
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
                           />
                         </div>
                         <div className="p-2.5 sm:p-3 flex items-center justify-between gap-2 bg-slate-950 text-white">
@@ -583,12 +607,14 @@ export default async function SeoServiceLocationPage({ params }: PageProps) {
                 </GsapReveal>
 
                 <GsapParallax speed={-10}>
-                  <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-lg bg-slate-950">
-                    <img
+                  <div className="relative rounded-3xl overflow-hidden border border-slate-200 shadow-lg bg-slate-950 h-56 sm:h-64">
+                    <Image
                       src="/images/redesign/process-sprint-visual.jpg"
                       alt={`Rapid software engineering sprint workflow for ${location.city} businesses`}
-                      className="w-full h-56 sm:h-64 object-cover"
-                      loading="lazy"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 480px"
+                      quality={82}
+                      className="object-cover"
                     />
                   </div>
                 </GsapParallax>

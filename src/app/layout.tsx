@@ -12,7 +12,7 @@ import BookingModal from "@/components/BookingModal";
 import { ScrollProgressBar } from "@/components/MotionPrimitives";
 import "./globals.css";
 
-const BASE = "https://www.codube.com";
+const BASE = "https://codube.com";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],

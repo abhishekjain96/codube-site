@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description:
     "How Codube engineered MedLearnings, an advanced medical imaging LMS platform providing online clinical training, hands-on workshops, and certified webinars for healthcare professionals.",
   alternates: {
-    canonical: "https://www.codube.com/work/medlearnings",
+    canonical: "https://codube.com/work/medlearnings",
   },
 };
 
@@ -259,13 +259,13 @@ export default function MedLearningsDetailPage() {
           </div>
         </div>
 
-        {/* Client Quote */}
+        {/* In-House Engineering Ownership Note */}
         <div className="p-8 rounded-3xl bg-slate-950 text-white border border-slate-800 border-l-8 border-l-emerald-500 space-y-4 mb-12 text-left shadow-lg">
-          <p className="text-base sm:text-lg text-slate-200 italic leading-relaxed">
-            &ldquo;Abhishek Jain and the Codube team engineered an LMS that handles 5,000+ healthcare professionals streaming high-definition medical webinars without a single glitch. Fast, secure, and world-class.&rdquo;
+          <p className="text-base sm:text-lg text-slate-200 leading-relaxed">
+            MedLearnings is a flagship in-house medical education platform engineered and maintained by Codube — supporting 5,000+ healthcare professionals with live clinical webinars, structured diagnostic curricula, and automated certification workflows.
           </p>
           <div className="text-xs font-bold text-emerald-400">
-            — Dr. Ananya Deshmukh, Dean of Clinical Education, MedLearnings
+            — Flagship In-House Platform Engineered by Codube (<a href="https://medlearnings.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-300">medlearnings.com</a>)
           </div>
         </div>
       </div>

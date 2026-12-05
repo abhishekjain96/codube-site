@@ -1,9 +1,9 @@
 import { MetadataRoute } from "next";
-import { getAllSeoSlugs } from "@/data/seoData";
+import { getIndexableSeoSlugs } from "@/data/seoData";
 import { FREE_TOOLS } from "@/data/toolsData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://www.codube.com";
+  const baseUrl = "https://codube.com";
   const lastModDate = new Date("2026-12-04");
 
   const coreRoutes: MetadataRoute.Sitemap = [
@@ -134,8 +134,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "custom-software-development-company-in-gurgaon",
   ]);
 
-  const allSlugs = getAllSeoSlugs();
-  const programmaticSeoRoutes: MetadataRoute.Sitemap = allSlugs.map((slug) => {
+  const indexableSlugs = getIndexableSeoSlugs();
+  const programmaticSeoRoutes: MetadataRoute.Sitemap = indexableSlugs.map((slug) => {
     let priority = 0.8;
     if (TOP_PERFORMING_SLUGS.has(slug)) {
       priority = 0.95;

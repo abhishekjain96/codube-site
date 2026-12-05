@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import WalkthroughModal from "./WalkthroughModal";
@@ -29,9 +30,9 @@ export default function FeaturedProjects({ content }: FeaturedProjectsProps) {
   const defaultProjects = [
     {
       id: "scantaker",
-      badge: "01 • HEALTHCARE DIAGNOSTICS",
+      badge: "FLAGSHIP IN-HOUSE PLATFORM 01 • HEALTHCARE DIAGNOSTICS",
       title: "ScanTaker",
-      status: "Live Production",
+      status: "In-House Production Platform",
       tagline: "Instant MRI & CT Scan Booking Engine",
       image: "/images/redesign/project-scantaker-showcase.jpg",
       liveUrl: "https://scantaker.com",
@@ -44,9 +45,9 @@ export default function FeaturedProjects({ content }: FeaturedProjectsProps) {
     },
     {
       id: "medlearnings",
-      badge: "02 • MEDICAL EDTECH",
+      badge: "FLAGSHIP IN-HOUSE PLATFORM 02 • MEDICAL EDTECH",
       title: "MedLearnings",
-      status: "Live Production",
+      status: "In-House Production Platform",
       tagline: "Clinical Video LMS & CME Certification Suite",
       image: "/images/redesign/project-medlearnings-showcase.jpg",
       liveUrl: "https://medlearnings.com",
@@ -139,20 +140,20 @@ export default function FeaturedProjects({ content }: FeaturedProjectsProps) {
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span className="text-xs font-mono font-bold text-emerald-700 tracking-widest uppercase">
-                LIVE FLAGSHIP BUILDS
+                FLAGSHIP IN-HOUSE PLATFORMS ENGINEERED BY CODUBE
               </span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight">
               Visual Proof.{" "}
               <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
-                Production Revenue Engines.
+                In-House Production Platforms.
               </span>
             </h2>
           </div>
 
           <p className="text-sm sm:text-base text-slate-600 max-w-sm text-left md:text-right font-medium">
-            See real systems running in production — built for speed, automated bookings, and zero friction.
+            Flagship in-house platforms engineered and operated by Codube — built for sub-second speed, automated bookings, and real-world scale.
           </p>
         </div>
 
@@ -190,12 +191,14 @@ export default function FeaturedProjects({ content }: FeaturedProjectsProps) {
                         className="relative group cursor-pointer rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 bg-slate-950 shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
                       >
                         <GsapParallax speed={10}>
-                          <div className="aspect-[16/10] w-full overflow-hidden">
-                            <img
+                          <div className="relative aspect-[16/10] w-full overflow-hidden">
+                            <Image
                               src={proj.image}
                               alt={`${proj.title} Interactive Platform Showcase`}
-                              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                              loading="lazy"
+                              fill
+                              sizes="(max-width: 1024px) 100vw, 720px"
+                              quality={82}
+                              className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                             />
                           </div>
                         </GsapParallax>
@@ -291,6 +294,18 @@ export default function FeaturedProjects({ content }: FeaturedProjectsProps) {
                           <span>Case Study</span>
                           <ArrowUpRight className="w-4 h-4" />
                         </Link>
+
+                        {proj.liveUrl && proj.liveUrl !== "#" && (
+                          <a
+                            href={proj.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 px-3 py-3 text-xs sm:text-sm font-semibold text-slate-200 hover:text-emerald-300 transition-colors"
+                          >
+                            <span>Live Platform</span>
+                            <ArrowUpRight className="w-4 h-4" />
+                          </a>
+                        )}
                       </div>
                     </div>
                   </div>

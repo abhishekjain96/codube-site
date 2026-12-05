@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     "Discover why ambitious businesses partner with CODUBE. 1st Rank Hackathon Caliber, Next.js 14 Edge Architecture, 100% Code Ownership, and 7-Day Turnkey Launches.",
   alternates: {
-    canonical: "https://www.codube.com/why-us",
+    canonical: "https://codube.com/why-us",
   },
 };
 

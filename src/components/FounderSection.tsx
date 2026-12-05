@@ -115,8 +115,8 @@ export default function FounderSection({ content: initialContent }: FounderSecti
                       src={photo}
                       alt={name}
                       fill
-                      unoptimized
-                      priority
+                      sizes="(max-width: 768px) 100vw, 420px"
+                      quality={82}
                       className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                     />
 

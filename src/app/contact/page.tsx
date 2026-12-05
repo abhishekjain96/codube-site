@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Schedule a free 15-minute technical discovery session with Abhishek Jain. Book high-speed Next.js web platforms, 24/7 WhatsApp AI agents, or custom SaaS architecture.",
   alternates: {
-    canonical: "https://www.codube.com/contact",
+    canonical: "https://codube.com/contact",
   },
 };
 

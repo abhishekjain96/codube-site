@@ -204,8 +204,8 @@
     {
       "id": "scantaker",
       "number": "01",
-      "badge": "FEATURED PROJECT 01",
-      "status": "Live Product",
+      "badge": "FLAGSHIP IN-HOUSE PLATFORM 01",
+      "status": "In-House Production Platform",
       "name": "ScanTaker",
       "tagline": "Instant MRI & CT Scan Booking Engine",
       "description": "End-to-end diagnostic scheduling & automated WhatsApp report delivery.",
@@ -240,8 +240,8 @@
     {
       "id": "medlearnings",
       "number": "02",
-      "badge": "FEATURED PROJECT 02",
-      "status": "Live Product",
+      "badge": "FLAGSHIP IN-HOUSE PLATFORM 02",
+      "status": "In-House Production Platform",
       "name": "MedLearnings",
       "tagline": "Clinical Video LMS & CME Certification Suite",
       "description": "Interactive medical training portal, live webinars & automated credentials.",
@@ -424,23 +424,27 @@
   "testimonials": [
     {
       "id": "1",
-      "name": "Dr. Vikram Singhania",
-      "role": "Director & Radiologist",
-      "company": "ScanTaker Healthcare Network",
-      "avatar": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=150&auto=format&fit=crop&q=80",
+      "name": "ScanTaker",
+      "role": "Flagship In-House Platform",
+      "company": "Engineered by Codube",
+      "liveUrl": "https://scantaker.com",
+      "metric": "70% Faster Booking",
+      "avatar": "/images/redesign/project-scantaker-showcase.jpg",
       "rating": 5,
-      "text": "Codube completely transformed our diagnostic booking system. Turnaround time dropped by 70%, and our Jaipur MRI & CT scan centers are running at peak appointment efficiency.",
-      "project": "ScanTaker Platform"
+      "text": "Flagship in-house diagnostic booking platform engineered by Codube. Cut MRI & CT scan turnaround time by 70% across 15+ scan centers with automated WhatsApp slot delivery.",
+      "project": "In-House Platform"
     },
     {
       "id": "2",
-      "name": "Dr. Ananya Deshmukh",
-      "role": "Dean of Clinical Education",
-      "company": "MedLearnings Academy",
-      "avatar": "https://images.unsplash.com/photo-1594824813590-b89565553702?w=150&auto=format&fit=crop&q=80",
+      "name": "MedLearnings",
+      "role": "Flagship In-House Platform",
+      "company": "Engineered by Codube",
+      "liveUrl": "https://medlearnings.com",
+      "metric": "5,000+ Doctors",
+      "avatar": "/images/redesign/project-medlearnings-showcase.jpg",
       "rating": 5,
-      "text": "Abhishek Jain and his team engineered an LMS that handles 5,000+ healthcare professionals streaming high-definition medical webinars without a single glitch. Fast, secure, and world-class.",
-      "project": "MedLearnings LMS"
+      "text": "Flagship in-house medical LMS engineered by Codube. Powers live clinical webinars, structured diagnostic curricula, and automated CME certification for 5,000+ healthcare professionals.",
+      "project": "In-House Platform"
     },
     {
       "id": "3",

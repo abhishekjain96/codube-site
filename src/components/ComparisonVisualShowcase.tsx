@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { CheckCircle2, XCircle, Sparkles, Clock, Zap, GitBranch, MessageSquare } from "lucide-react";
 import { GsapReveal } from "./GsapAnimations";
 
@@ -89,12 +90,14 @@ export default function ComparisonVisualShowcase({
                     imageFirstOnDesktop ? "lg:order-1" : "lg:order-2"
                   }`}
                 >
-                  <div className="aspect-[16/9] w-full h-full overflow-hidden">
-                    <img
+                  <div className="relative aspect-[16/9] w-full h-full overflow-hidden">
+                    <Image
                       src={item.image}
                       alt={item.imageAlt}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                      loading="lazy"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 680px"
+                      quality={82}
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/20 pointer-events-none" />

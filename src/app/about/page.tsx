@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "Led by Abhishek Jain (1st Rank National Hackathon Winner), CODUBE engineers sub-second web platforms, custom SaaS software, and 24/7 WhatsApp AI automation with 100% IP ownership.",
   alternates: {
-    canonical: "https://www.codube.com/about",
+    canonical: "https://codube.com/about",
   },
 };
 

@@ -15,7 +15,7 @@ import { getSiteContent } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
 
-const BASE = "https://www.codube.com";
+const BASE = "https://codube.com";
 
 interface ProjectDetailProps {
   params: {
@@ -166,9 +166,11 @@ export default function DynamicProjectPage({ params }: ProjectDetailProps) {
               <Image
                 src={image}
                 alt={`${title} Interface`}
-                width={1400}
-                height={850}
-                unoptimized
+                width={1280}
+                height={780}
+                sizes="(max-width: 1024px) 100vw, 1200px"
+                quality={82}
+                priority
                 className="w-full h-auto rounded-2xl object-cover"
               />
             </div>

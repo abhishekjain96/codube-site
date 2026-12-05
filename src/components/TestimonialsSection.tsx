@@ -21,22 +21,24 @@ interface TestimonialsSectionProps {
 const DEFAULT_REVIEWS = [
   {
     id: "1",
-    name: "Dr. Vikram Singhania",
-    role: "Director • ScanTaker Network",
+    name: "ScanTaker (scantaker.com)",
+    role: "Flagship In-House Platform • Engineered by Codube",
     metric: "70% Faster Bookings",
-    project: "Healthcare Platform",
-    text: "Turnaround time dropped by 70%. Our MRI & CT centers run at peak booking capacity every day.",
-    initials: "VS",
+    project: "In-House Diagnostic Engine",
+    liveUrl: "https://scantaker.com",
+    text: "Engineered in-house by Codube: instant MRI & CT scan booking across 15+ diagnostic centers with automated WhatsApp slot alerts.",
+    initials: "ST",
     color: "from-emerald-500 to-teal-500",
   },
   {
     id: "2",
-    name: "Dr. Ananya Deshmukh",
-    role: "Dean • MedLearnings Academy",
+    name: "MedLearnings (medlearnings.com)",
+    role: "Flagship In-House Platform • Engineered by Codube",
     metric: "5,000+ Doctors",
-    project: "Medical LMS",
-    text: "Handles 5,000+ physicians streaming HD medical webinars with zero buffering and instant certificates.",
-    initials: "AD",
+    project: "In-House Medical LMS",
+    liveUrl: "https://medlearnings.com",
+    text: "Built in-house by Codube to power live clinical webinars, diagnostic training modules, and automated CME certification for 5,000+ doctors.",
+    initials: "ML",
     color: "from-teal-500 to-cyan-500",
   },
   {
@@ -81,23 +83,29 @@ const DEFAULT_REVIEWS = [
   },
 ];
 
-function ReviewCard({ review }: { review: (typeof DEFAULT_REVIEWS)[0] }) {
+function ReviewCard({ review }: { review: (typeof DEFAULT_REVIEWS)[0] & { liveUrl?: string } }) {
   return (
     <div className="w-[310px] sm:w-[370px] shrink-0 rounded-2xl p-5 sm:p-6 bg-slate-900/90 border border-slate-800 hover:border-emerald-500/60 transition-all duration-300 shadow-lg flex flex-col justify-between gap-4 group">
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1 text-emerald-400">
-            {[...Array(5)].map((_, idx) => (
-              <Star key={idx} className="w-3.5 h-3.5 fill-current" />
-            ))}
-          </div>
+          {review.liveUrl ? (
+            <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-mono font-bold text-emerald-300 uppercase tracking-wider">
+              In-House Flagship
+            </span>
+          ) : (
+            <div className="flex items-center gap-1 text-emerald-400">
+              {[...Array(5)].map((_, idx) => (
+                <Star key={idx} className="w-3.5 h-3.5 fill-current" />
+              ))}
+            </div>
+          )}
           <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-mono font-bold text-emerald-300">
             {review.metric}
           </span>
         </div>
 
         <p className="text-xs sm:text-sm text-slate-200 leading-relaxed line-clamp-3">
-          &ldquo;{review.text}&rdquo;
+          {review.liveUrl ? review.text : <>&ldquo;{review.text}&rdquo;</>}
         </p>
       </div>
 
@@ -117,9 +125,21 @@ function ReviewCard({ review }: { review: (typeof DEFAULT_REVIEWS)[0] }) {
             </div>
           </div>
         </div>
-        <span className="text-[10px] font-mono text-slate-500 shrink-0 hidden sm:inline">
-          {review.project}
-        </span>
+        {review.liveUrl ? (
+          <a
+            href={review.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[10px] font-mono font-bold text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-0.5 shrink-0"
+          >
+            <span>Live</span>
+            <ArrowUpRight className="w-3 h-3" />
+          </a>
+        ) : (
+          <span className="text-[10px] font-mono text-slate-500 shrink-0 hidden sm:inline">
+            {review.project}
+          </span>
+        )}
       </div>
     </div>
   );
@@ -131,8 +151,9 @@ export default function TestimonialsSection({ content }: TestimonialsSectionProp
         id: t.id || String(idx + 1),
         name: t.name,
         role: `${t.role}${t.company ? ` • ${t.company}` : ""}`,
-        metric: t.project || "Verified Result",
+        metric: t.metric || t.project || "Verified Result",
         project: t.project || "Production",
+        liveUrl: t.liveUrl,
         text: t.text,
         initials: (t.name || "C")
           .split(" ")
@@ -167,7 +188,7 @@ export default function TestimonialsSection({ content }: TestimonialsSectionProp
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30">
             <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
             <span className="text-xs font-mono font-bold text-emerald-300 tracking-widest uppercase">
-              LIVE CLIENT PROOF • CONTINUOUS RESULTS
+              PRODUCTION PROOF • IN-HOUSE PLATFORMS &amp; CLIENT RESULTS
             </span>
           </div>
 

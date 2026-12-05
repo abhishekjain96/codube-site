@@ -130,7 +130,8 @@ export default function WalkthroughModal({ project, onClose }: WalkthroughModalP
             src={project.image}
             alt={project.title}
             fill
-            unoptimized
+            sizes="(max-width: 1024px) 100vw, 900px"
+            quality={82}
             className="object-cover object-top opacity-90 filter contrast-105"
           />
 

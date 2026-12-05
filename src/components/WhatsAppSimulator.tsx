@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import { GsapReveal } from "./GsapAnimations";
 import { openBookingModal } from "./BookingModal";
 import {
@@ -228,12 +229,14 @@ export default function WhatsAppSimulator({
         <div className="lg:col-span-6 space-y-6 text-left min-w-0">
           {/* Switchable High-Contrast Visual Showcase Card */}
           <div className="relative rounded-2xl overflow-hidden border border-white/15 bg-slate-900 shadow-2xl group">
-            <div className="aspect-[16/9] w-full overflow-hidden">
-              <img
+            <div className="relative aspect-[16/9] w-full overflow-hidden">
+              <Image
                 src={config.visualImage}
                 alt={config.visualLabel}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                loading="lazy"
+                fill
+                sizes="(max-width: 1024px) 100vw, 560px"
+                quality={82}
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
             </div>
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent pointer-events-none" />
@@ -313,11 +316,14 @@ export default function WhatsAppSimulator({
 
           {/* Live CRM Sync Strip + Workflow Thumbnail */}
           <div className="p-3.5 rounded-2xl bg-slate-900/90 border border-emerald-500/25 flex items-center gap-3.5 shadow-lg">
-            <img
+            <Image
               src="/images/redesign/service-whatsapp-ai.jpg"
               alt="WhatsApp AI CRM neural pipeline"
+              width={64}
+              height={48}
+              sizes="64px"
+              quality={80}
               className="w-16 h-12 rounded-xl object-cover shrink-0 border border-white/15 hidden sm:block"
-              loading="lazy"
             />
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-wider">

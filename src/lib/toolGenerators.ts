@@ -497,8 +497,8 @@ Abhishek Jain`;
 - **Callout Extension 1**: 24/7 WhatsApp Automation
 - **Callout Extension 2**: 7-Day Guaranteed Turnaround
 - **Callout Extension 3**: 1st Rank National Hackathon Winner
-- **Sitelink 1**: Book 7-Day Growth System (URL: https://www.codube.com/#book-service)
-- **Sitelink 2**: Test Live WhatsApp Simulator (URL: https://www.codube.com/#ai-simulator)`;
+- **Sitelink 1**: Book 7-Day Growth System (URL: https://codube.com/#book-service)
+- **Sitelink 2**: Test Live WhatsApp Simulator (URL: https://codube.com/#ai-simulator)`;
 
       return { result: output };
     }
@@ -1246,8 +1246,8 @@ In this walkthrough, Abhishek Jain demonstrates how to connect official WhatsApp
 08:45 - 7-Day Deployment Framework
 
 🔗 Useful Links:
-- Test the Live WhatsApp Simulator: https://www.codube.com/#ai-simulator
-- Book Your Growth System: https://www.codube.com/#book-service
+- Test the Live WhatsApp Simulator: https://codube.com/#ai-simulator
+- Book Your Growth System: https://codube.com/#book-service
 
 ---
 

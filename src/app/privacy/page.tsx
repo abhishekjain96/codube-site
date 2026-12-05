@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "How Codube protects client privacy, intellectual property, NDA confidentiality, and data security across all engineering engagements.",
   alternates: {
-    canonical: "https://www.codube.com/privacy",
+    canonical: "https://codube.com/privacy",
   },
 };
 

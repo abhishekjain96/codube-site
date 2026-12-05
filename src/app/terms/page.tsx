@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "Terms of engagement, milestone delivery standards, 100% IP ownership transfer, and post-launch warranty at Codube.",
   alternates: {
-    canonical: "https://www.codube.com/terms",
+    canonical: "https://codube.com/terms",
   },
 };
 

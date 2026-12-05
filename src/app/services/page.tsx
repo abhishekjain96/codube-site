@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     "From high-performing Next.js web platforms to custom enterprise software and 24/7 WhatsApp AI automation — explore CODUBE capabilities and book your service track.",
   alternates: {
-    canonical: "https://www.codube.com/services",
+    canonical: "https://codube.com/services",
   },
 };
 
